@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="120" viewBox="0 0 160 120" role="img" aria-label="暂无内容">
+  <!-- 文件名：img/icon/empty.svg · 空状态插图（本地手绘 SVG，无外部依赖） -->
+  <!-- 项目：虎牙直播 PC 网站 · 高级网页设计I 大作业    作者：蒋瑞龙 24001010210 24002 -->
+  <defs>
+    <linearGradient id="emptyCard" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#eef1f6"/>
+    </linearGradient>
+    <linearGradient id="emptyAccent" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffb066"/>
+      <stop offset="1" stop-color="#ff6a00"/>
+    </linearGradient>
+  </defs>
+
+  <ellipse cx="80" cy="104" rx="52" ry="7" fill="#e8ebf1"/>
+  <rect x="30" y="26" width="100" height="66" rx="12" fill="url(#emptyCard)" stroke="#dde2ea" stroke-width="2"/>
+  <rect x="42" y="38" width="52" height="7" rx="3.5" fill="#e2e7ef"/>
+  <rect x="42" y="52" width="76" height="7" rx="3.5" fill="#e9edf3"/>
+
+  <circle cx="80" cy="82" r="13" fill="url(#emptyAccent)" opacity="0.16"/>
+  <path d="M76 76.5v11c0 .7.8 1.1 1.4.7l8.4-5.5a.9.9 0 0 0 0-1.5l-8.4-5.5a.9.9 0 0 0-1.4.8z" fill="url(#emptyAccent)"/>
+
+  <circle cx="128" cy="30" r="4" fill="#ffd6b3"/>
+  <circle cx="26" cy="44" r="3" fill="#dbe4f2"/>
+  <path d="M132 62l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z" fill="#ffc793" opacity="0.8"/>
+</svg>

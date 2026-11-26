@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="CF 赛事轮播">
+  <defs>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3d1a06" />
+      <stop offset="1" stop-color="#ff8a00" />
+    </linearGradient>
+    <radialGradient id="br" cx="0.7" cy="0.15" r="0.9">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.22" />
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="420" fill="url(#b)" />
+  <rect width="1200" height="420" fill="url(#br)" />
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2">
+    <circle cx="980" cy="90" r="190" />
+    <circle cx="980" cy="90" r="250" stroke-opacity="0.07" />
+    <path d="M-40 400 Q 300 240 640 330 T 1240 300" />
+  </g>
+  <g fill="#000000" opacity="0.14">
+    <path d="M0 420 L260 420 L520 160 L260 160 Z" />
+  </g>
+</svg>
