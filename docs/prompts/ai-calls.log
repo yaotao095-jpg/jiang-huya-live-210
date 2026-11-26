@@ -1,0 +1,12 @@
+{"time":"2026-11-26T05:04:34.064Z","source":"rule","mood":"想看操作秀一点的","keyword":"ADC","costMs":0,"usage":null,"error":null,"picks":[7,4,6]}
+{"time":"2026-11-26T05:11:07.117Z","source":"rule","mood":"想看操作秀一点的英雄联盟","keyword":"想看操作秀一点的英雄联盟","costMs":0,"usage":null,"error":null,"picks":[7,4,6]}
+{"time":"2026-11-26T05:12:12.550Z","source":"rule","mood":"想看操作秀一点的英雄联盟","keyword":"想看操作秀一点的英雄联盟","costMs":0,"usage":null,"error":null,"picks":[7,4,6]}
+{"time":"2026-11-26T05:12:42.441Z","source":"rule","mood":"想看操作秀一点的英雄联盟","keyword":"想看操作秀一点的英雄联盟","costMs":0,"usage":null,"error":null,"picks":[7,4,6]}
+{"time":"2026-11-26T05:13:00.758Z","source":"rule","mood":"想看操作秀一点的英雄联盟","keyword":"想看操作秀一点的英雄联盟","costMs":0,"usage":null,"error":null,"picks":[7,4,6]}
+{"time":"2026-11-26T05:13:03.956Z","source":"rule","mood":"想看操作秀一点的英雄联盟","keyword":"想看操作秀一点的英雄联盟","costMs":0,"usage":null,"error":null,"picks":[7,4,6]}
+{"time":"2026-11-26T05:13:37.186Z","source":"rule","mood":"想看操作秀一点的英雄联盟","keyword":"","costMs":0,"usage":null,"error":null,"picks":[7,4,6]}
+{"time":"2026-11-26T05:13:40.698Z","source":"rule","mood":"想看操作秀一点的英雄联盟","keyword":"想看操作秀一点的英雄联盟","costMs":0,"usage":null,"error":null,"picks":[7,4,6]}
+{"time":"2026-11-26T05:19:58.822Z","source":"rule","mood":"想看操作秀一点的英雄联盟","keyword":"想看操作秀一点的英雄联盟","costMs":0,"usage":null,"error":null,"picks":[7,4,6]}
+{"time":"2026-11-26T05:23:52.237Z","source":"rule","mood":"想看操作秀一点的英雄联盟","keyword":"想看操作秀一点的英雄联盟","costMs":0,"usage":null,"error":null,"picks":[7,4,6]}
+{"time":"2026-11-26T05:23:56.600Z","source":"rule","mood":"想看操作秀一点的英雄联盟","keyword":"想看操作秀一点的英雄联盟","costMs":0,"usage":null,"error":null,"picks":[7,4,6]}
+{"time":"2026-11-26T05:25:36.020Z","source":"llm","mood":"想看操作秀一点的英雄联盟","keyword":"","costMs":1318,"usage":{"prompt_tokens":647,"completion_tokens":77,"total_tokens":724,"prompt_tokens_details":{"cached_tokens":0},"prompt_cache_hit_tokens":0,"prompt_cache_miss_tokens":647},"error":null,"picks":[7,6,5]}

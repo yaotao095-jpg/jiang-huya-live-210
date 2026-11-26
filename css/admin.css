@@ -1,0 +1,1003 @@
+@charset "utf-8";
+/**
+ * 文件名：css/admin.css
+ * 作用：后台管理系统样式——深色侧边栏、仪表盘统计卡、手写 SVG 图表、数据表格、弹窗表单
+ * 项目：虎牙直播 PC 网站 · 高级网页设计I 大作业
+ * 作者：蒋瑞龙    学号：24001010210    班级：24002
+ */
+
+/* ==================== 1. 整体框架 ==================== */
+.jiang_admin {
+  display: grid;
+  grid-template-columns: 224px minmax(0, 1fr);
+  min-height: 100vh;
+  background: #f4f6fa;
+}
+
+/* 侧边栏 */
+.jiang_admin-side {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #151922;
+  color: #cfd6e4;
+  padding: 18px 12px;
+  overflow-y: auto;
+}
+
+.jiang_admin-logo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 4px 10px 20px;
+}
+
+.jiang_admin-logo img {
+  width: 30px;
+  height: 30px;
+}
+
+.jiang_admin-logo b {
+  font-size: 15px;
+  color: #fff;
+  letter-spacing: 0.3px;
+}
+
+.jiang_admin-logo small {
+  display: block;
+  font-size: 10px;
+  color: #7a8496;
+  letter-spacing: 1px;
+}
+
+.jiang_admin-nav-group {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #5d6675;
+  padding: 14px 12px 6px;
+  text-transform: uppercase;
+}
+
+.jiang_admin-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.jiang_admin-nav a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  font-size: 13.5px;
+  color: #b8c1d1;
+  transition: all 0.2s ease;
+}
+
+.jiang_admin-nav a svg {
+  width: 17px;
+  height: 17px;
+  opacity: 0.85;
+}
+
+.jiang_admin-nav a:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+
+.jiang_admin-nav a.is-active {
+  background: linear-gradient(90deg, rgba(255, 106, 0, 0.9), rgba(255, 140, 26, 0.75));
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 6px 16px rgba(255, 106, 0, 0.22);
+}
+
+.jiang_admin-side-foot {
+  margin-top: auto;
+  padding: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 11px;
+  color: #6b7484;
+  line-height: 1.8;
+}
+
+.jiang_admin-side-foot a {
+  color: #ffb877;
+}
+
+/* 主区 */
+.jiang_admin-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.jiang_admin-top {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 62px;
+  padding: 0 24px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--jiang-line);
+}
+
+.jiang_admin-title {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.jiang_admin-crumb {
+  font-size: 12px;
+  color: var(--jiang-text-3);
+}
+
+.jiang_admin-top-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.jiang_admin-user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px 4px 4px;
+  border-radius: 999px;
+  background: var(--jiang-line-2);
+  font-size: 13px;
+}
+
+.jiang_admin-user img {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.jiang_admin-body {
+  padding: 20px 24px 40px;
+  flex: 1;
+}
+
+/* ==================== 2. 统计卡 ==================== */
+.jiang_stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.jiang_stat-card {
+  position: relative;
+  padding: 18px 18px 16px;
+  border-radius: var(--jiang-radius-l);
+  background: #fff;
+  box-shadow: var(--jiang-shadow-1);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.jiang_stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--jiang-shadow-2);
+}
+
+.jiang_stat-card::after {
+  content: "";
+  position: absolute;
+  right: -24px;
+  top: -24px;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 106, 0, 0.14), transparent 70%);
+}
+
+.jiang_stat-card-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--jiang-text-3);
+}
+
+.jiang_stat-card-label i {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--jiang-orange-soft);
+  color: var(--jiang-orange);
+}
+
+.jiang_stat-card-value {
+  margin-top: 10px;
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.jiang_stat-card-value small {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--jiang-text-3);
+  margin-left: 4px;
+}
+
+.jiang_stat-card-foot {
+  margin-top: 6px;
+  font-size: 11.5px;
+  color: var(--jiang-text-3);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.jiang_trend-up {
+  color: var(--jiang-green);
+  font-weight: 700;
+}
+
+.jiang_trend-down {
+  color: var(--jiang-red);
+  font-weight: 700;
+}
+
+/* ==================== 3. 图表区 ==================== */
+.jiang_chart-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.jiang_panel {
+  border-radius: var(--jiang-radius-l);
+  background: #fff;
+  box-shadow: var(--jiang-shadow-1);
+  padding: 16px 18px 18px;
+}
+
+.jiang_panel-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.jiang_panel-title {
+  font-size: 14.5px;
+  font-weight: 700;
+}
+
+.jiang_panel-sub {
+  font-size: 11.5px;
+  color: var(--jiang-text-3);
+}
+
+.jiang_panel-tools {
+  margin-left: auto;
+  display: flex;
+  gap: 6px;
+}
+
+.jiang_chart-svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.jiang_chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--jiang-text-2);
+}
+
+.jiang_chart-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.jiang_chart-legend i {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+}
+
+/* 环形图 + 图例 */
+.jiang_donut-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.jiang_donut-legend {
+  flex: 1;
+  min-width: 130px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.jiang_donut-legend div {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.jiang_donut-legend i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  flex: none;
+}
+
+.jiang_donut-legend b {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 图表里的路径动画：折线用 stroke-dasharray 描边生长 */
+.jiang_chart-line {
+  fill: none;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 2000;
+  stroke-dashoffset: 2000;
+  animation: jiang_draw 1.6s ease forwards;
+}
+
+@keyframes jiang_draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.jiang_chart-bar {
+  transform-origin: bottom;
+  animation: jiang_bar-grow 0.7s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+
+@keyframes jiang_bar-grow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.jiang_chart-donut circle {
+  transition: stroke-dashoffset 0.8s ease;
+}
+
+/* ==================== 4. 表格页 ==================== */
+.jiang_toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.jiang_search--admin {
+  min-width: 260px;
+  max-width: 340px;
+  flex: none;
+  height: 36px;
+}
+
+.jiang_toolbar-right {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+}
+
+.jiang_table-wrap {
+  border-radius: var(--jiang-radius-l);
+  background: #fff;
+  box-shadow: var(--jiang-shadow-1);
+  overflow: hidden;
+}
+
+.jiang_table-scroll {
+  overflow-x: auto;
+}
+
+.jiang_table--admin {
+  min-width: 860px;
+}
+
+.jiang_table--admin thead th {
+  background: #fafbfd;
+  white-space: nowrap;
+}
+
+.jiang_table--admin tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.jiang_table-empty {
+  padding: 46px 0;
+  text-align: center;
+  color: var(--jiang-text-3);
+  font-size: 13px;
+}
+
+.jiang_cell-room {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.jiang_cell-room img {
+  width: 68px;
+  height: 42px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex: none;
+  background: #eef0f4;
+}
+
+.jiang_cell-room div {
+  min-width: 0;
+}
+
+.jiang_cell-room b {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 260px;
+}
+
+.jiang_cell-room small {
+  font-size: 11px;
+  color: var(--jiang-text-3);
+}
+
+.jiang_row-actions {
+  display: flex;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.jiang_link-btn {
+  font-size: 12px;
+  color: var(--jiang-blue);
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+
+.jiang_link-btn:hover {
+  background: #eef4ff;
+  color: #1f68e0;
+}
+
+.jiang_link-btn.is-danger {
+  color: var(--jiang-red);
+}
+
+.jiang_link-btn.is-danger:hover {
+  background: #ffeef0;
+  color: #e02233;
+}
+
+/* 分页条（后台） */
+.jiang_admin-pager {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--jiang-line);
+  font-size: 12px;
+  color: var(--jiang-text-3);
+  flex-wrap: wrap;
+}
+
+.jiang_admin-pager .spacer {
+  margin-left: auto;
+}
+
+/* ==================== 5. 弹窗 ==================== */
+.jiang_modal {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(14, 18, 26, 0.48);
+  backdrop-filter: blur(2px);
+}
+
+.jiang_modal.is-open {
+  display: flex;
+}
+
+.jiang_modal-card {
+  width: 100%;
+  max-width: 620px;
+  max-height: 88vh;
+  overflow-y: auto;
+  border-radius: var(--jiang-radius-l);
+  background: #fff;
+  box-shadow: 0 24px 60px rgba(10, 16, 28, 0.32);
+  animation: jiang_modal-in 0.26s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+@keyframes jiang_modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.jiang_modal-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--jiang-line);
+}
+
+.jiang_modal-head h3 {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.jiang_modal-close {
+  margin-left: auto;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  color: var(--jiang-text-3);
+  font-size: 18px;
+  line-height: 1;
+}
+
+.jiang_modal-close:hover {
+  background: var(--jiang-line-2);
+  color: var(--jiang-text);
+}
+
+.jiang_modal-body {
+  padding: 18px 20px 6px;
+}
+
+.jiang_modal-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 16px;
+}
+
+.jiang_modal-form .jiang_field--full {
+  grid-column: 1 / -1;
+}
+
+.jiang_modal-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px 20px 18px;
+  border-top: 1px solid var(--jiang-line);
+}
+
+.jiang_confirm-text {
+  padding: 6px 2px 14px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--jiang-text-2);
+}
+
+.jiang_confirm-text b {
+  color: var(--jiang-red);
+}
+
+/* ==================== 6. 响应式 ==================== */
+@media (max-width: 1180px) {
+  .jiang_stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .jiang_chart-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .jiang_admin {
+    grid-template-columns: 1fr;
+  }
+
+  .jiang_admin-side {
+    position: static;
+    height: auto;
+    flex-direction: row;
+    align-items: center;
+    overflow-x: auto;
+    padding: 10px;
+  }
+
+  .jiang_admin-logo,
+  .jiang_admin-nav-group,
+  .jiang_admin-side-foot {
+    display: none;
+  }
+
+  .jiang_admin-nav {
+    flex-direction: row;
+  }
+
+  .jiang_admin-nav a {
+    white-space: nowrap;
+  }
+
+  .jiang_admin-body {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .jiang_stat-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .jiang_modal-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+/* ==================== 未登录/非管理员拦截页 ==================== */
+.jiang_admin-blocked {
+  max-width: 460px;
+  margin: 14vh auto 0;
+  padding: 34px 36px 30px;
+  border-radius: var(--jiang-radius-l);
+  background: #fff;
+  box-shadow: var(--jiang-shadow-2);
+  text-align: center;
+}
+
+.jiang_admin-blocked::before {
+  content: "";
+  display: block;
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #ffb020, #ff6a00);
+  box-shadow: 0 8px 20px rgba(255, 106, 0, 0.28);
+}
+
+.jiang_admin-blocked h2 {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.jiang_admin-blocked p {
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--jiang-text-2);
+}
+
+.jiang_admin-blocked-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+
+/* ==================== 统计卡片与图表：与 js/admin-dashboard.js 标记对齐 ==================== */
+.jiang_stat-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--jiang-orange-soft);
+  color: var(--jiang-orange);
+}
+
+.jiang_stat-icon .jiang_icon {
+  width: 20px;
+  height: 20px;
+}
+
+.jiang_stat-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.jiang_stat-label {
+  font-size: 12.5px;
+  color: var(--jiang-text-3);
+}
+
+.jiang_stat-value {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.jiang_stat-suffix {
+  font-style: normal;
+  font-size: 11.5px;
+  color: var(--jiang-text-3);
+}
+
+/* 图表容器 */
+.jiang_chart-host {
+  position: relative;
+  width: 100%;
+  margin-top: 10px;
+  padding-bottom: 6px;
+}
+
+.jiang_chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.jiang_chart-grid-line {
+  stroke: #eef0f4;
+  stroke-width: 1;
+}
+
+.jiang_chart-axis {
+  fill: #9aa4b2;
+  font-size: 11px;
+}
+
+.jiang_chart-axis--strong {
+  fill: #4b5563;
+  font-weight: 700;
+}
+
+.jiang_chart-line {
+  fill: none;
+  stroke: #ff6a00;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke-dashoffset 1.1s ease;
+}
+
+.jiang_chart-area {
+  stroke: none;
+}
+
+.jiang_chart-dot circle {
+  fill: #ff6a00;
+}
+
+.jiang_chart-dot circle:last-child {
+  stroke: #fff;
+  stroke-width: 2;
+  transition: r 0.18s ease;
+}
+
+.jiang_chart-dot:hover circle:last-child {
+  r: 6;
+}
+
+.jiang_chart-tip {
+  position: absolute;
+  z-index: 6;
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: rgba(18, 22, 30, 0.92);
+  color: #fff;
+  font-size: 11.5px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.jiang_chart-summary {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--jiang-text-2);
+}
+
+/* 环形图 */
+.jiang_chart-donut-box {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  margin: 6px auto 0;
+}
+
+.jiang_chart--donut {
+  width: 220px;
+  height: 220px;
+}
+
+.jiang_chart--donut circle {
+  fill: none;
+}
+
+.jiang_chart-donut-seg {
+  transition: stroke-width 0.2s ease, opacity 0.4s ease;
+}
+
+.jiang_chart-donut-seg:hover {
+  stroke-width: 28;
+}
+
+.jiang_chart-donut-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  pointer-events: none;
+}
+
+.jiang_chart-donut-center strong {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--jiang-text);
+}
+
+.jiang_chart-donut-center span {
+  font-size: 11.5px;
+  color: var(--jiang-text-3);
+}
+
+.jiang_chart-legend {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 14px;
+}
+
+.jiang_chart-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--jiang-text-2);
+}
+
+.jiang_chart-legend i {
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+}
+
+.jiang_chart-legend em {
+  font-style: normal;
+  color: var(--jiang-text-3);
+}
+
+/* 柱状图 */
+.jiang_chart-bar-fill {
+  fill: #ff8a3c;
+  transform-origin: center bottom;
+  animation: jiang_bar-grow 0.7s cubic-bezier(0.22, 0.68, 0.3, 1) both;
+}
+
+.jiang_chart-bar:hover .jiang_chart-bar-fill {
+  fill: #ff6a00;
+}
+
+@keyframes jiang_bar-grow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* 表格辅助类 */
+.jiang_table-user {
+  font-weight: 600;
+}
+
+.jiang_cell-ellipsis {
+  max-width: 320px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jiang_cell-muted {
+  color: var(--jiang-text-3);
+  font-size: 12px;
+}
+
+.jiang_admin-tip {
+  margin-top: 6px;
+  font-size: 11.5px;
+  color: var(--jiang-text-3);
+}
+
+
+/* 第二行图表区：柱状图与弹幕表等宽 */
+.jiang_chart-grid--even {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+}
+
+.jiang_table--admin th,
+.jiang_table--admin td {
+  white-space: nowrap;
+}
+
+
+/* 表格里的直播间单元格：js 用的是 <strong>/<em>，这里与 b/small 一并支持 */
+.jiang_cell-room strong {
+  display: block;
+  max-width: 280px;
+  font-size: 13px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jiang_cell-room em {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  font-style: normal;
+  color: var(--jiang-text-3);
+}
+
+/* 操作列：图标按钮不换行 */
+.jiang_table--admin .jiang_row-actions {
+  gap: 14px;
+}
+
+.jiang_link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+}
+
+.jiang_link-btn .jiang_icon {
+  width: 13px;
+  height: 13px;
+}

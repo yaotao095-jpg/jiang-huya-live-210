@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<!--
+  文件名：admin/index.html
+  作用：后台管理-数据概览页——统计卡片、人气趋势折线图、分类占比环形图、热门直播间柱状图、最新弹幕
+  项目：虎牙直播 PC 网站 · 高级网页设计I 大作业
+  作者：蒋瑞龙    学号：24001010210    班级：24002
+  日期：2026-11-26
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="蒋瑞龙 24001010210 24002">
+  <title>数据概览 - 虎牙直播后台 | 蒋瑞龙 24001010210</title>
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="jiang_page jiang_page--admin">
+
+  <div class="jiang_admin">
+    <aside class="jiang_admin-side" id="jiangAdminSide"></aside>
+
+    <div class="jiang_admin-main">
+      <header class="jiang_admin-top" id="jiangAdminTop"></header>
+
+      <div class="jiang_admin-body">
+        <!-- 统计卡片 -->
+        <section class="jiang_stat-grid" id="jiangStatGrid"></section>
+
+        <!-- 图表区：折线图 + 环形图 -->
+        <section class="jiang_chart-grid">
+          <div class="jiang_panel">
+            <div class="jiang_panel-head">
+              <h2>近 14 天人气趋势</h2>
+              <span>数据来源：stats_daily 表 / GET /api/admin/stats/overview</span>
+            </div>
+            <div class="jiang_chart-host" id="jiangTrendChart"></div>
+            <div class="jiang_chart-summary" id="jiangTrendSummary"></div>
+          </div>
+
+          <div class="jiang_panel">
+            <div class="jiang_panel-head">
+              <h2>分类占比</h2>
+              <span>一级板块直播间数量</span>
+            </div>
+            <div class="jiang_chart-host jiang_chart-host--donut" id="jiangDonutChart"></div>
+          </div>
+        </section>
+
+        <!-- 柱状图 + 最新弹幕 -->
+        <section class="jiang_chart-grid jiang_chart-grid--even">
+          <div class="jiang_panel">
+            <div class="jiang_panel-head">
+              <h2>热门直播间人气</h2>
+              <span>按实时在线人数取前 5</span>
+            </div>
+            <div class="jiang_chart-host" id="jiangBarChart"></div>
+          </div>
+
+          <div class="jiang_panel">
+            <div class="jiang_panel-head">
+              <h2>最新弹幕</h2>
+              <span>最新 8 条</span>
+            </div>
+            <div id="jiangLatestDanmaku"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+    <script src="../js/config.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/admin.js"></script>
+  <script src="../js/admin-dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<!--
+  文件名：admin/users.html
+  作用：后台管理-用户管理——搜索、分页列表、新增/编辑（角色、状态、重置密码）/删除
+  项目：虎牙直播 PC 网站 · 高级网页设计I 大作业
+  作者：蒋瑞龙    学号：24001010210    班级：24002
+  日期：2026-11-26
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="蒋瑞龙 24001010210 24002">
+  <title>用户管理 - 虎牙直播后台 | 蒋瑞龙 24001010210</title>
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="jiang_page jiang_page--admin">
+
+  <div class="jiang_admin">
+    <aside class="jiang_admin-side" id="jiangAdminSide"></aside>
+
+    <div class="jiang_admin-main">
+      <header class="jiang_admin-top" id="jiangAdminTop"></header>
+
+      <div class="jiang_admin-body">
+        <section class="jiang_panel">
+          <div class="jiang_toolbar">
+            <form class="jiang_search jiang_search--admin" id="jiangUserSearch" autocomplete="off">
+              <svg class="jiang_icon" aria-hidden="true"><use href="#jiang-i-search"></use></svg>
+              <input id="jiangUserKeyword" type="search" placeholder="搜索账号 / 昵称">
+            </form>
+            <div class="jiang_toolbar-right">
+              <span class="jiang_toolbar-total" id="jiangUserTotal"></span>
+              <button class="jiang_btn jiang_btn--primary jiang_btn--sm" id="jiangUserAdd" type="button">
+                <svg class="jiang_icon" aria-hidden="true"><use href="#jiang-i-plus"></use></svg> 新增用户
+              </button>
+            </div>
+          </div>
+
+          <div id="jiangUserTable"></div>
+          <nav class="jiang_pagination jiang_admin-pager" id="jiangUserPager"></nav>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/admin.js"></script>
+  <script src="../js/admin-users.js"></script>
+</body>
+</html>
