@@ -22,3 +22,12 @@ Thumbs.db
 .idea/
 .vscode/
 *.tmp
+
+# AI 编辑器技能目录（老师群里发的 supabase/agent-skills，属于第三方文档，不入库）
+.agents/
+.trae/
+.claude/
+skills-lock.json
+
+# Word/WPS 打开文档时产生的临时锁文件
+~$*
