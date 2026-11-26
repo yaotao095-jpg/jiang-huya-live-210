@@ -17,10 +17,22 @@ const { URL } = require('node:url');
 
 const ROOT = path.join(__dirname, '..');
 
-/** 极简 .env 读取（不引入 dotenv 依赖）：KEY=VALUE，# 开头忽略 */
+/**
+ * 极简 .env 读取（不引入 dotenv 依赖）：KEY=VALUE，# 开头忽略
+ * 依次尝试三个位置，谁先存在用谁（Windows 资源管理器不方便建以点开头的文件，
+ * 所以在项目根建 server.env 也能生效，避免同学为了改名折腾半天）：
+ *   1) server/.env
+ *   2) 项目根/server.env
+ *   3) 项目根/.env
+ */
 function loadEnv() {
-  const envFile = path.join(__dirname, '.env');
-  if (!fs.existsSync(envFile)) return;
+  const candidates = [
+    path.join(__dirname, '.env'),
+    path.join(ROOT, 'server.env'),
+    path.join(ROOT, '.env'),
+  ];
+  const envFile = candidates.find((file) => fs.existsSync(file));
+  if (!envFile) return;
   fs.readFileSync(envFile, 'utf8')
     .split(/\r?\n/)
     .forEach((line) => {

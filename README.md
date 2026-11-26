@@ -42,7 +42,7 @@ export DEEPSEEK_API_KEY=你的key      # Windows CMD: set DEEPSEEK_API_KEY=...
 npm start
 ```
 
-也可以复制 `server/.env.example` 为 `server/.env` 再填 key（`.env` 已在 `.gitignore` 里）。没有 key 时接口不会报错，会自动退回本地规则推荐，页面上的徽章会显示「本地规则推荐」；配好 key 后显示「DeepSeek 已就绪」，返回 `source: "llm"`。
+也可以复制 `server/.env.example` 为 `server/.env` 再填 key。Windows 资源管理器不方便新建以点开头的文件，改叫 **项目根目录下的 `server.env`** 一样生效（后端会依次尝试 `server/.env` → `server.env` → `.env`）。这三种文件名都已在 `.gitignore` 里忽略，不会把 key 提交上去。没有 key 时接口不会报错，会自动退回本地规则推荐，页面上的徽章会显示「本地规则推荐」；配好 key 后显示「DeepSeek 已就绪」，返回 `source: "llm"`。
 
 ## 二、技术栈
 
