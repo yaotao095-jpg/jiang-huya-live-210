@@ -1,0 +1,815 @@
+@charset "utf-8";
+/**
+ * 文件名：css/home.css
+ * 作用：首页专属样式——大轮播、左右广告位、AI 智能推荐、分类快捷条、直播间网格
+ * 项目：虎牙直播 PC 网站 · 高级网页设计I 大作业
+ * 作者：蒋瑞龙    学号：24001010210    班级：24002
+ */
+
+/* ==================== 1. 主区：大轮播 + 广告位 ==================== */
+.jiang_hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 264px;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.jiang_hero-side {
+  display: grid;
+  grid-template-rows: 1.15fr 1fr;
+  gap: 16px;
+  min-height: 0;
+}
+
+/* 右侧两个小广告位 */
+.jiang_hero-side-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  min-height: 0;
+}
+
+/* 轮播容器 */
+.jiang_banner {
+  position: relative;
+  border-radius: var(--jiang-radius-l);
+  overflow: hidden;
+  box-shadow: var(--jiang-shadow-1);
+  background: #101319;
+  aspect-ratio: 16 / 7.4;
+}
+
+.jiang_banner-track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.3, 1);
+  will-change: transform;
+}
+
+.jiang_banner-item {
+  position: relative;
+  flex: 0 0 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.jiang_banner-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.02);
+  transition: transform 6s linear;
+}
+
+.jiang_banner-item.is-active img {
+  transform: scale(1.08);
+}
+
+.jiang_banner-mask {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 26px 30px;
+  background: linear-gradient(0deg, rgba(6, 8, 12, 0.82) 0%, rgba(6, 8, 12, 0.32) 42%, rgba(6, 8, 12, 0) 70%);
+  color: #fff;
+}
+
+.jiang_banner-tag {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--jiang-orange);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.jiang_banner-title {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+.jiang_banner-desc {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.78);
+  max-width: 70%;
+}
+
+.jiang_banner-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.jiang_banner-actions .jiang_btn {
+  border-color: transparent;
+}
+
+.jiang_banner-actions .jiang_btn--primary {
+  border-color: transparent;
+}
+
+/* 左右箭头 */
+.jiang_banner-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff;
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  transition: opacity 0.25s ease, background-color 0.2s ease;
+  z-index: 3;
+}
+
+.jiang_banner:hover .jiang_banner-arrow {
+  opacity: 1;
+}
+
+.jiang_banner-arrow:hover {
+  background: var(--jiang-orange);
+}
+
+.jiang_banner-arrow.prev {
+  left: 14px;
+}
+
+.jiang_banner-arrow.next {
+  right: 14px;
+}
+
+/* 圆点指示器 */
+.jiang_banner-dots {
+  position: absolute;
+  right: 22px;
+  bottom: 20px;
+  display: flex;
+  gap: 6px;
+  z-index: 3;
+}
+
+.jiang_banner-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.45);
+  transition: all 0.25s ease;
+}
+
+.jiang_banner-dot.is-active {
+  width: 20px;
+  background: var(--jiang-orange);
+}
+
+/* 广告位卡片 */
+.jiang_ad {
+  position: relative;
+  display: block;
+  border-radius: var(--jiang-radius);
+  overflow: hidden;
+  box-shadow: var(--jiang-shadow-1);
+  background: #e9ecf1;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.jiang_ad:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--jiang-shadow-2);
+}
+
+.jiang_ad img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.jiang_ad-mask {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 3px;
+  padding: 14px 16px;
+  background: linear-gradient(0deg, rgba(8, 10, 16, 0.72), rgba(8, 10, 16, 0) 62%);
+  color: #fff;
+}
+
+.jiang_ad-title {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.jiang_ad-desc {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* ==================== 2. AI 智能推荐 ==================== */
+.jiang_ai {
+  margin-top: 22px;
+  padding: 20px 22px 22px;
+  border-radius: var(--jiang-radius-l);
+  background:
+    radial-gradient(1000px 200px at 0% 0%, rgba(255, 106, 0, 0.1), transparent 60%),
+    linear-gradient(120deg, #fffaf5, #ffffff 55%);
+  border: 1px solid #ffe2cc;
+  box-shadow: var(--jiang-shadow-1);
+}
+
+.jiang_ai-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.jiang_ai-logo {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--jiang-orange), #ffb066);
+  color: #fff;
+  box-shadow: var(--jiang-shadow-orange);
+}
+
+.jiang_ai-title {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.jiang_ai-sub {
+  font-size: 12px;
+  color: var(--jiang-text-3);
+}
+
+.jiang_ai-source {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid var(--jiang-line);
+  font-size: 11px;
+  color: var(--jiang-text-3);
+}
+
+.jiang_ai-source .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--jiang-green);
+}
+
+.jiang_ai-source.is-rule .dot {
+  background: #ffb020;
+}
+
+/* 输入区 */
+.jiang_ai-form {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.jiang_ai-input {
+  flex: 1;
+  min-width: 220px;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid #ffd9bd;
+  background: #fff;
+  font-size: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.jiang_ai-input:focus {
+  outline: none;
+  border-color: var(--jiang-orange);
+  box-shadow: 0 0 0 3px rgba(255, 106, 0, 0.12);
+}
+
+.jiang_ai-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.jiang_ai-chip {
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px dashed #ffcba4;
+  background: #fff;
+  color: var(--jiang-text-2);
+  font-size: 12px;
+  transition: all 0.2s ease;
+}
+
+.jiang_ai-chip:hover,
+.jiang_ai-chip.is-active {
+  border-style: solid;
+  border-color: var(--jiang-orange);
+  color: var(--jiang-orange);
+  background: var(--jiang-orange-soft);
+}
+
+/* 推荐结果 */
+.jiang_ai-result {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.jiang_ai-result:empty {
+  display: none;
+}
+
+.jiang_ai-card {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  border-radius: var(--jiang-radius);
+  background: #fff;
+  border: 1px solid var(--jiang-line);
+  box-shadow: var(--jiang-shadow-1);
+  animation: jiang_fade-up 0.45s ease both;
+}
+
+.jiang_ai-card:hover {
+  border-color: #ffcda8;
+  transform: translateY(-2px);
+  transition: all 0.2s ease;
+}
+
+.jiang_ai-card-cover {
+  flex: none;
+  width: 96px;
+  height: 62px;
+  border-radius: var(--jiang-radius-s);
+  overflow: hidden;
+  background: #eef0f4;
+}
+
+.jiang_ai-card-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.jiang_ai-card-body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.jiang_ai-card-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--jiang-text);
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.jiang_ai-card-reason {
+  font-size: 12px;
+  color: var(--jiang-orange);
+}
+
+.jiang_ai-card-meta {
+  margin-top: auto;
+  font-size: 11px;
+  color: var(--jiang-text-3);
+}
+
+.jiang_ai-summary {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-radius: var(--jiang-radius-s);
+  background: rgba(255, 255, 255, 0.75);
+  border-left: 3px solid var(--jiang-orange);
+  font-size: 13px;
+  color: var(--jiang-text-2);
+}
+
+.jiang_ai-summary:empty {
+  display: none;
+}
+
+/* 加载态 */
+.jiang_ai-loading {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--jiang-text-3);
+}
+
+.jiang_ai-loading.is-show {
+  display: flex;
+}
+
+.jiang_ai-dots {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.jiang_ai-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--jiang-orange);
+  animation: jiang_ai-bounce 1s infinite ease-in-out;
+}
+
+.jiang_ai-dots i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.jiang_ai-dots i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes jiang_ai-bounce {
+  0%, 80%, 100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+  40% {
+    transform: translateY(-5px);
+    opacity: 1;
+  }
+}
+
+/* AI 状态徽章：右上角小胶囊，显示当前是 DeepSeek 还是本地规则 */
+.jiang_ai-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--jiang-orange-soft);
+  color: var(--jiang-orange);
+  font-size: 12px;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+.jiang_ai-badge i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--jiang-orange);
+  box-shadow: 0 0 0 3px rgba(255, 106, 0, 0.18);
+}
+
+.jiang_ai-badge.is-rule {
+  background: #eef2f7;
+  color: var(--jiang-text-2);
+}
+
+.jiang_ai-badge.is-rule i {
+  background: #9aa4b2;
+  box-shadow: none;
+}
+
+.jiang_ai-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+/* ==================== 3. 分类快捷条 ==================== */
+.jiang_quick {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 12px 16px;
+  border-radius: var(--jiang-radius);
+  background: #fff;
+  box-shadow: var(--jiang-shadow-1);
+  overflow: hidden;
+}
+
+.jiang_quick-label {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--jiang-orange);
+}
+
+.jiang_quick-list {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex: 1;
+  padding: 2px 0;
+}
+
+.jiang_quick-list::-webkit-scrollbar {
+  display: none;
+}
+
+.jiang_quick-item {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 13px;
+  border-radius: 999px;
+  background: var(--jiang-line-2);
+  color: var(--jiang-text-2);
+  font-size: 13px;
+  transition: all 0.2s ease;
+}
+
+.jiang_quick-item:hover {
+  background: var(--jiang-orange-soft);
+  color: var(--jiang-orange);
+}
+
+.jiang_quick-item.is-active {
+  background: var(--jiang-orange);
+  color: #fff;
+}
+
+.jiang_quick-count {
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+/* ==================== 4. 分类区块（两列布局） ==================== */
+.jiang_blocks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.jiang_block {
+  padding: 16px 16px 18px;
+  border-radius: var(--jiang-radius-l);
+  background: #fff;
+  box-shadow: var(--jiang-shadow-1);
+}
+
+.jiang_block-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.jiang_block-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.jiang_block-title img {
+  width: 22px;
+  height: 22px;
+}
+
+.jiang_block-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 12px;
+  color: var(--jiang-text-3);
+}
+
+.jiang_block-links a:hover {
+  color: var(--jiang-orange);
+}
+
+.jiang_block-more {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--jiang-text-3);
+}
+
+/* 每块 4 张卡片 */
+.jiang_block-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.jiang_block .jiang_room-title {
+  font-size: 13px;
+  min-height: 38px;
+}
+
+.jiang_block .jiang_room-body {
+  padding: 8px 10px 10px;
+}
+
+.jiang_block .jiang_room-meta {
+  font-size: 11px;
+}
+
+/* 推荐位（榜单） */
+.jiang_rank-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.jiang_rank-panel,
+.jiang_rank-strip-panel {
+  padding: 16px 18px 8px;
+  border-radius: var(--jiang-radius-l);
+  background: #fff;
+  box-shadow: var(--jiang-shadow-1);
+}
+
+/* 首页榜单小面板的标题行 */
+.jiang_rank-strip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 8px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--jiang-line);
+}
+
+.jiang_rank-strip-head h2 {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.jiang_rank-strip-head a {
+  font-size: 12px;
+  color: var(--jiang-text-3);
+}
+
+.jiang_rank-strip-head a:hover {
+  color: var(--jiang-orange);
+}
+
+.jiang_rank-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--jiang-line);
+}
+
+.jiang_rank-item:last-child {
+  border-bottom: 0;
+}
+
+.jiang_rank-no {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: var(--jiang-line-2);
+  color: var(--jiang-text-3);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.jiang_rank-item:nth-child(1) .jiang_rank-no {
+  background: linear-gradient(135deg, #ffcf4d, #ff9f1c);
+  color: #7a4400;
+}
+
+.jiang_rank-item:nth-child(2) .jiang_rank-no {
+  background: linear-gradient(135deg, #e6ebf3, #c3ccd9);
+  color: #4c5766;
+}
+
+.jiang_rank-item:nth-child(3) .jiang_rank-no {
+  background: linear-gradient(135deg, #ffd8b8, #f0a868);
+  color: #7a4415;
+}
+
+.jiang_rank-cover {
+  flex: none;
+  width: 72px;
+  height: 44px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #eef0f4;
+}
+
+.jiang_rank-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.jiang_rank-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.jiang_rank-title {
+  font-size: 13px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jiang_rank-meta {
+  font-size: 11px;
+  color: var(--jiang-text-3);
+  margin-top: 2px;
+}
+
+.jiang_rank-viewers {
+  flex: none;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--jiang-orange);
+}
+
+/* ==================== 5. 响应式 ==================== */
+@media (max-width: 1080px) {
+  .jiang_hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .jiang_hero-side {
+    grid-template-rows: none;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .jiang_ai-result {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .jiang_blocks,
+  .jiang_rank-strip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .jiang_banner {
+    aspect-ratio: 16 / 9;
+  }
+
+  .jiang_banner-title {
+    font-size: 18px;
+  }
+
+  .jiang_banner-desc {
+    display: none;
+  }
+
+  .jiang_block-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .jiang_ai-result {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

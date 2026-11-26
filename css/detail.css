@@ -1,0 +1,575 @@
+@charset "utf-8";
+/**
+ * 文件名：css/detail.css
+ * 作用：直播间详情页样式——播放器（含飘屏弹幕动画）、主播信息、节目单、聊天面板、推荐位
+ * 项目：虎牙直播 PC 网站 · 高级网页设计I 大作业
+ * 作者：蒋瑞龙    学号：24001010210    班级：24002
+ */
+
+/* ==================== 1. 主体两栏 ==================== */
+.jiang_detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 18px;
+  margin-top: 18px;
+  align-items: start;
+}
+
+/* ==================== 2. 播放器 ==================== */
+.jiang_player {
+  position: relative;
+  border-radius: var(--jiang-radius-l);
+  overflow: hidden;
+  background: #0c0e13;
+  aspect-ratio: 16 / 9;
+  box-shadow: var(--jiang-shadow-2);
+}
+
+.jiang_player-poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.9;
+  transition: transform 0.6s ease, opacity 0.3s ease;
+}
+
+.jiang_player.is-playing .jiang_player-poster {
+  transform: scale(1.02);
+  opacity: 1;
+}
+
+/* 播放按钮 */
+.jiang_player-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--jiang-orange);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  z-index: 4;
+}
+
+.jiang_player-play:hover {
+  transform: translate(-50%, -50%) scale(1.06);
+  background: #fff;
+}
+
+.jiang_player.is-playing .jiang_player-play {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* 播放中的状态气泡 */
+.jiang_player-status {
+  position: absolute;
+  left: 16px;
+  top: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 12px;
+  backdrop-filter: blur(4px);
+  z-index: 4;
+}
+
+/* 飘屏弹幕：CSS 动画 + JS 随机轨道 */
+.jiang_danmaku-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.jiang_player.is-playing .jiang_danmaku-layer {
+  opacity: 1;
+}
+
+.jiang_danmaku-item {
+  position: absolute;
+  left: 100%;
+  white-space: nowrap;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+  animation: jiang_danmaku-move linear forwards;
+  will-change: transform;
+}
+
+@keyframes jiang_danmaku-move {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100vw - 100%));
+  }
+}
+
+/* 底部控制条 */
+.jiang_player-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 32px 16px 12px;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.72), transparent);
+  color: #fff;
+  font-size: 12px;
+  z-index: 4;
+}
+
+.jiang_player-bar .jiang_icon-btn {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: #fff;
+  transition: background-color 0.2s ease;
+}
+
+.jiang_player-bar .jiang_icon-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.jiang_player-bar .jiang_icon-btn.is-on {
+  color: var(--jiang-orange);
+}
+
+.jiang_progress {
+  position: relative;
+  flex: 1;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.24);
+  overflow: hidden;
+}
+
+.jiang_progress-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 18%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--jiang-orange), #ffb066);
+  transition: width 0.4s linear;
+}
+
+/* ==================== 3. 房间信息 ==================== */
+.jiang_room-info {
+  margin-top: 16px;
+  padding: 18px 20px;
+  border-radius: var(--jiang-radius-l);
+  background: #fff;
+  box-shadow: var(--jiang-shadow-1);
+}
+
+.jiang_room-info-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.jiang_room-info h1 {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.jiang_room-info-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.jiang_room-info-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.jiang_follow-btn.is-followed {
+  background: #fff;
+  border: 1px solid var(--jiang-orange);
+  color: var(--jiang-orange);
+}
+
+.jiang_room-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--jiang-line);
+}
+
+.jiang_stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.jiang_stat strong {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--jiang-text);
+}
+
+.jiang_stat span {
+  font-size: 12px;
+  color: var(--jiang-text-3);
+}
+
+.jiang_room-desc {
+  margin-top: 14px;
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--jiang-text-2);
+  white-space: pre-line;
+}
+
+/* ==================== 4. 主播卡片 ==================== */
+.jiang_anchor-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 16px;
+  padding: 16px 18px;
+  border-radius: var(--jiang-radius-l);
+  background: linear-gradient(120deg, #fff6ef, #ffffff 60%);
+  border: 1px solid #ffe4d0;
+}
+
+.jiang_anchor-card-avatar {
+  flex: none;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid #fff;
+  box-shadow: var(--jiang-shadow-1);
+}
+
+.jiang_anchor-card-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.jiang_anchor-card-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.jiang_anchor-card-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.jiang_anchor-card-intro {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--jiang-text-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jiang_anchor-card-stats {
+  display: flex;
+  gap: 16px;
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--jiang-text-3);
+}
+
+.jiang_anchor-card-stats b {
+  color: var(--jiang-text);
+  font-size: 13px;
+}
+
+/* ==================== 5. 节目单 ==================== */
+.jiang_schedule-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.jiang_schedule-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--jiang-radius);
+  background: var(--jiang-line-2);
+  border-left: 3px solid var(--jiang-line);
+}
+
+.jiang_schedule-item.is-live {
+  background: var(--jiang-orange-soft);
+  border-left-color: var(--jiang-orange);
+}
+
+.jiang_schedule-time {
+  flex: none;
+  font-size: 12px;
+  color: var(--jiang-text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.jiang_schedule-item.is-live .jiang_schedule-time {
+  color: var(--jiang-orange);
+  font-weight: 700;
+}
+
+.jiang_schedule-title {
+  font-size: 13px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jiang_schedule-state {
+  margin-left: auto;
+  flex: none;
+  font-size: 11px;
+  color: var(--jiang-text-3);
+}
+
+/* ==================== 6. 聊天面板（右栏） ==================== */
+.jiang_chat {
+  display: flex;
+  flex-direction: column;
+  height: 560px;
+  border-radius: var(--jiang-radius-l);
+  background: #fff;
+  box-shadow: var(--jiang-shadow-1);
+  overflow: hidden;
+  position: sticky;
+  top: calc(var(--jiang-header-h) + 16px);
+}
+
+.jiang_chat-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--jiang-line);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.jiang_chat-head .jiang_chat-count {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--jiang-text-3);
+}
+
+.jiang_chat-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  scroll-behavior: smooth;
+}
+
+.jiang_chat-list::-webkit-scrollbar {
+  width: 5px;
+}
+
+.jiang_chat-list::-webkit-scrollbar-thumb {
+  background: #dfe3ea;
+  border-radius: 999px;
+}
+
+.jiang_chat-msg {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  animation: jiang_fade-up 0.32s ease both;
+  font-size: 13px;
+  line-height: 1.55;
+  word-break: break-word;
+}
+
+.jiang_chat-msg .jiang_chat-name {
+  flex: none;
+  max-width: 46%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.jiang_chat-msg .jiang_chat-text {
+  flex: 1;
+  min-width: 0;
+  color: var(--jiang-text);
+}
+
+.jiang_chat-msg .jiang_chat-time {
+  flex: none;
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--jiang-text-3);
+}
+
+.jiang_chat-msg.is-self .jiang_chat-text {
+  color: var(--jiang-orange);
+}
+
+.jiang_chat-empty {
+  padding: 30px 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--jiang-text-3);
+}
+
+.jiang_chat-msg .nick {
+  color: var(--jiang-blue);
+  font-weight: 600;
+}
+
+.jiang_chat-msg .nick.is-orange {
+  color: var(--jiang-orange);
+}
+
+.jiang_chat-msg .text {
+  color: var(--jiang-text);
+}
+
+.jiang_chat-msg.is-system {
+  padding: 5px 10px;
+  border-radius: var(--jiang-radius-s);
+  background: #f6f8fb;
+  color: var(--jiang-text-3);
+  font-size: 12px;
+  text-align: center;
+  animation: none;
+}
+
+.jiang_chat-form {
+  padding: 10px 12px 12px;
+  border-top: 1px solid var(--jiang-line);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.jiang_chat-form input {
+  flex: 1;
+  min-width: 0;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--jiang-line);
+  background: var(--jiang-line-2);
+  font-size: 13px;
+  transition: all 0.2s ease;
+}
+
+.jiang_chat-form input:focus {
+  outline: none;
+  background: #fff;
+  border-color: var(--jiang-orange);
+}
+
+.jiang_chat-send {
+  flex: none;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--jiang-orange);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+
+.jiang_chat-send:hover {
+  background: #ff7d1f;
+}
+
+/* 右侧推荐 */
+.jiang_recommend {
+  margin-top: 16px;
+  padding: 16px 18px;
+  border-radius: var(--jiang-radius-l);
+  background: #fff;
+  box-shadow: var(--jiang-shadow-1);
+}
+
+.jiang_recommend-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.jiang_recommend-grid .jiang_room-title {
+  font-size: 12px;
+  min-height: 34px;
+}
+
+.jiang_recommend-grid .jiang_room-body {
+  padding: 8px 10px 10px;
+}
+
+/* ==================== 7. 响应式 ==================== */
+@media (max-width: 1080px) {
+  .jiang_detail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .jiang_chat {
+    height: 420px;
+    position: static;
+  }
+}
+
+@media (max-width: 760px) {
+  .jiang_room-info-top {
+    flex-wrap: wrap;
+  }
+
+  .jiang_room-info-actions {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .jiang_room-stats {
+    gap: 14px;
+  }
+
+  .jiang_recommend-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

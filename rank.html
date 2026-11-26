@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<!--
+  文件名：rank.html
+  作用：排行榜页——人气榜 / 主播粉丝榜切换、前三名领奖台、完整榜单表格、榜单规则说明
+  项目：虎牙直播 PC 网站 · 高级网页设计I 大作业
+  作者：蒋瑞龙    学号：24001010210    班级：24002
+  日期：2026-11-26
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="蒋瑞龙 24001010210 24002">
+  <title>排行榜 - 虎牙直播 | 蒋瑞龙 24001010210</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/list.css">
+</head>
+<body class="jiang_page jiang_page--rank">
+
+  <div id="jiang-header-mount"></div>
+
+  <main class="jiang_main">
+    <div class="jiang_container">
+      <nav class="jiang_crumb">
+        <a href="index.html">首页</a><span>/</span><em>排行榜</em>
+      </nav>
+
+      <header class="jiang_rank-head">
+        <div>
+          <h1 class="jiang_rank-title">虎牙人气排行榜</h1>
+          <p class="jiang_rank-sub" id="jiangRankDesc">按当前在线人数排序</p>
+        </div>
+        <div class="jiang_tabs" id="jiangRankTabs"></div>
+      </header>
+
+      <!-- 前三名领奖台 -->
+      <section class="jiang_podium" id="jiangPodium"></section>
+
+      <!-- 榜单主区：表格 + 规则说明 -->
+      <div class="jiang_rank-page">
+        <section class="jiang_rank-main">
+          <div class="jiang_panel">
+            <div class="jiang_panel-head">
+              <h2>完整榜单</h2>
+              <span>数据来自接口 /api/rank</span>
+            </div>
+            <div id="jiangRankTable"></div>
+          </div>
+        </section>
+
+        <aside class="jiang_rank-side">
+          <section class="jiang_side-card">
+            <h2>榜单规则</h2>
+            <ul class="jiang_rule-list">
+              <li>人气榜按直播间实时在线人数排序，每 5 分钟更新一次。</li>
+              <li>粉丝榜按主播累计关注人数排序。</li>
+              <li>同一主播名下多个直播间时，取人气最高的一个计入榜单。</li>
+              <li>榜单数据全部由后端接口按数据库真实记录计算，非页面写死。</li>
+            </ul>
+          </section>
+
+          <section class="jiang_side-card">
+            <h2>上榜主播</h2>
+            <p class="jiang_side-text">想出现在榜单第一页？持续开播、保持互动，人气和粉丝都会涨得更快。</p>
+            <a class="jiang_btn jiang_btn--primary jiang_btn--block" href="register.html">我要开播</a>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div id="jiang-footer-mount"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/rank.js"></script>
+</body>
+</html>

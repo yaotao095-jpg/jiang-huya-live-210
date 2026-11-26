@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<!--
+  文件名：profile.html
+  作用：个人中心（我的）——资料卡、我的关注、资料修改、密码修改，未登录自动跳转登录页
+  项目：虎牙直播 PC 网站 · 高级网页设计I 大作业
+  作者：蒋瑞龙    学号：24001010210    班级：24002
+  日期：2026-11-26
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="蒋瑞龙 24001010210 24002">
+  <title>个人中心 - 虎牙直播 | 蒋瑞龙 24001010210</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/user.css">
+</head>
+<body class="jiang_page jiang_page--profile">
+
+  <div id="jiang-header-mount"></div>
+
+  <main class="jiang_main">
+    <div class="jiang_container">
+      <nav class="jiang_crumb">
+        <a href="index.html">首页</a><span>/</span><em>个人中心</em>
+      </nav>
+
+      <div class="jiang_profile">
+        <!-- 左侧资料卡 -->
+        <aside class="jiang_profile-card" id="jiangProfileCard"></aside>
+
+        <!-- 右侧内容区 -->
+        <section class="jiang_profile-main">
+          <div class="jiang_profile-head">
+            <h1 class="jiang_profile-title" id="jiangPanelTitle">账号资料</h1>
+            <nav class="jiang_profile-nav">
+              <button class="jiang_profile-tab is-active" data-tab="profile" type="button">账号资料</button>
+              <button class="jiang_profile-tab" data-tab="follows" type="button">我的关注 <i id="jiangFollowCount">0</i></button>
+              <button class="jiang_profile-tab" data-tab="security" type="button">账号安全</button>
+            </nav>
+          </div>
+
+          <!-- 账号资料 -->
+          <div class="jiang_profile-panel is-active" data-panel="profile">
+            <form class="jiang_form-grid" id="jiangProfileForm" novalidate>
+              <label class="jiang_field">
+                <span>昵称</span>
+                <input class="jiang_input" id="jiangProfileNickname" name="nickname" type="text" maxlength="16" placeholder="请输入昵称">
+              </label>
+
+              <div class="jiang_field">
+                <span>选择头像</span>
+                <div class="jiang_avatar-picker" id="jiangAvatarPicker"></div>
+              </div>
+
+              <div class="jiang_profile-actions">
+                <button class="jiang_btn jiang_btn--primary" type="submit">保存修改</button>
+                <a class="jiang_btn" href="index.html">返回首页</a>
+              </div>
+            </form>
+          </div>
+
+          <!-- 我的关注 -->
+          <div class="jiang_profile-panel" data-panel="follows" hidden>
+            <div class="jiang_follow-list" id="jiangFollowList"></div>
+          </div>
+
+          <!-- 账号安全 -->
+          <div class="jiang_profile-panel" data-panel="security" hidden>
+            <div class="jiang_security-item">
+              <div>
+                <h3>修改登录密码</h3>
+                <p>修改成功后需要重新登录，所有设备上的登录状态会失效。</p>
+              </div>
+              <form class="jiang_security-form" id="jiangPasswordForm" novalidate>
+                <label class="jiang_field">
+                  <span>原密码</span>
+                  <input class="jiang_input" id="jiangOldPassword" type="password" placeholder="请输入当前密码" autocomplete="current-password">
+                </label>
+                <label class="jiang_field">
+                  <span>新密码</span>
+                  <input class="jiang_input" id="jiangNewPassword" type="password" placeholder="至少 6 位" autocomplete="new-password">
+                </label>
+                <label class="jiang_field">
+                  <span>确认新密码</span>
+                  <input class="jiang_input" id="jiangConfirmPassword" type="password" placeholder="再输入一次新密码" autocomplete="new-password">
+                </label>
+                <button class="jiang_btn jiang_btn--primary" type="submit">修改密码</button>
+              </form>
+            </div>
+
+            <div class="jiang_security-item">
+              <div>
+                <h3>退出登录</h3>
+                <p>退出后会清除本机保存的 token，下次访问需要重新登录。</p>
+              </div>
+              <button class="jiang_btn jiang_btn--danger" id="jiangLogoutBtn" type="button">退出登录</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div id="jiang-footer-mount"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

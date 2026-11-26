@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<!--
+  文件名：login.html
+  作用：登录页——Canvas 图形验证码、表单校验、调用 /api/auth/login 并保存 token
+  项目：虎牙直播 PC 网站 · 高级网页设计I 大作业
+  作者：蒋瑞龙    学号：24001010210    班级：24002
+  日期：2026-11-26
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="蒋瑞龙 24001010210 24002">
+  <title>登录 - 虎牙直播 | 蒋瑞龙 24001010210</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/user.css">
+</head>
+<body class="jiang_page jiang_page--auth">
+
+  <div id="jiang-header-mount"></div>
+
+  <main class="jiang_main jiang_auth-wrap">
+    <div class="jiang_auth">
+      <!-- 左侧品牌区 -->
+      <section class="jiang_auth-brand">
+        <a class="jiang_auth-logo" href="index.html">
+          <img src="img/logo.svg" alt="虎牙直播">
+          <span>虎牙直播</span>
+        </a>
+        <h1 class="jiang_auth-slogan">登录后，<br>一起看更精彩</h1>
+        <p class="jiang_auth-desc">关注喜欢的主播，开播提醒不再错过；发弹幕、进后台，一个账号全搞定。</p>
+        <ul class="jiang_auth-points">
+          <li>实时弹幕互动，和几十万人一起看</li>
+          <li>关注主播，开播第一时间收到提醒</li>
+          <li>管理员账号可进入后台管理直播间与用户</li>
+        </ul>
+        <p class="jiang_auth-foot">高级网页设计I 大作业 · 蒋瑞龙 24001010210</p>
+      </section>
+
+      <!-- 右侧表单区 -->
+      <section class="jiang_auth-panel">
+        <div class="jiang_auth-tabs">
+          <a class="jiang_auth-tab is-active" href="login.html">登录</a>
+          <a class="jiang_auth-tab" href="register.html">注册</a>
+        </div>
+
+        <form class="jiang_auth-form is-active" id="jiangLoginForm" novalidate>
+          <label class="jiang_field">
+            <span>账号 / 手机号</span>
+            <div class="jiang_input-icon">
+              <svg class="jiang_icon" aria-hidden="true"><use href="#jiang-i-user"></use></svg>
+              <input class="jiang_input" id="jiangLoginUsername" name="username" type="text" placeholder="请输入账号" autocomplete="username">
+            </div>
+            <em class="jiang_error-text" data-error="username"></em>
+          </label>
+
+          <label class="jiang_field">
+            <span>密码</span>
+            <div class="jiang_input-icon">
+              <svg class="jiang_icon" aria-hidden="true"><use href="#jiang-i-lock"></use></svg>
+              <input class="jiang_input" id="jiangLoginPassword" name="password" type="password" placeholder="请输入密码" autocomplete="current-password">
+            </div>
+            <em class="jiang_error-text" data-error="password"></em>
+          </label>
+
+          <label class="jiang_field">
+            <span>图形验证码</span>
+            <div class="jiang_captcha-row">
+              <input class="jiang_input" id="jiangLoginCaptcha" name="captcha" type="text" maxlength="4" placeholder="输入右侧 4 位验证码" autocomplete="off">
+              <canvas class="jiang_captcha-canvas" id="jiangCaptcha" width="120" height="44" title="点击换一张"></canvas>
+              <button class="jiang_captcha-refresh" id="jiangCaptchaRefresh" type="button" title="换一张">换一张</button>
+            </div>
+            <em class="jiang_error-text" data-error="captcha"></em>
+          </label>
+
+          <div class="jiang_auth-row">
+            <label class="jiang_checkbox"><input type="checkbox" checked> 记住我</label>
+            <a class="jiang_auth-link" href="register.html">还没有账号？去注册</a>
+          </div>
+
+          <em class="jiang_error-text jiang_error-text--form" data-error="form"></em>
+
+          <button class="jiang_btn jiang_btn--primary jiang_btn--block jiang_btn--lg" id="jiangLoginSubmit" type="submit">登 录</button>
+
+          <div class="jiang_demo-accounts">
+            <p>课程演示账号（点击自动填入）：</p>
+            <button class="jiang_demo-btn" type="button" data-demo="admin/admin123">管理员 admin / admin123</button>
+            <button class="jiang_demo-btn" type="button" data-demo="jiang/123456">普通用户 jiang / 123456</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <div id="jiang-footer-mount"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

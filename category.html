@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!--
+  文件名：category.html
+  作用：栏目首页（分类列表页）——分类头图、二级分类切换、排序与关键词筛选、直播间列表分页
+  项目：虎牙直播 PC 网站 · 高级网页设计I 大作业
+  作者：蒋瑞龙    学号：24001010210    班级：24002
+  日期：2026-11-26
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="蒋瑞龙 24001010210 24002">
+  <title>全部直播 - 虎牙直播 | 蒋瑞龙 24001010210</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/list.css">
+</head>
+<body class="jiang_page jiang_page--list">
+
+  <div id="jiang-header-mount"></div>
+
+  <main class="jiang_main">
+    <div class="jiang_container">
+      <nav class="jiang_crumb">
+        <a href="index.html">首页</a><span>/</span><em id="jiangListTitle">全部直播</em>
+      </nav>
+    </div>
+
+    <!-- 分类头图 -->
+    <section class="jiang_container">
+      <div class="jiang_list-hero">
+        <div class="jiang_list-hero-main">
+          <h1 class="jiang_list-hero-title" id="jiangListHeroTitle">全部直播</h1>
+          <p class="jiang_list-hero-desc" id="jiangListDesc">汇集虎牙直播全部在播频道，按人气与开播时间排序。</p>
+          <div class="jiang_list-hero-stats" id="jiangListStats"></div>
+        </div>
+      </div>
+
+      <!-- 二级分类胶囊 -->
+      <div class="jiang_subcats" id="jiangSubcats"></div>
+
+      <!-- 筛选条 -->
+      <div class="jiang_filter-bar">
+        <div class="jiang_tabs" id="jiangSortTabs"></div>
+        <div class="jiang_filter-right">
+          <span class="jiang_filter-info" id="jiangFilterInfo"></span>
+          <span id="jiangKeywordHint"></span>
+        </div>
+      </div>
+
+      <!-- 直播间网格 -->
+      <div class="jiang_grid" id="jiangGrid"></div>
+
+      <!-- 分页 -->
+      <nav class="jiang_pagination" id="jiangPager"></nav>
+    </div>
+  </main>
+
+  <div id="jiang-footer-mount"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/category.js"></script>
+</body>
+</html>

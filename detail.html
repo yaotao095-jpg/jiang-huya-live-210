@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<!--
+  文件名：detail.html
+  作用：直播间详情内容页——URL 传 id 加载数据，播放器 + 飘屏弹幕 + 主播卡 + 节目单 + 弹幕聊天 + 推荐
+  项目：虎牙直播 PC 网站 · 高级网页设计I 大作业
+  作者：蒋瑞龙    学号：24001010210    班级：24002
+  日期：2026-11-26
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="蒋瑞龙 24001010210 24002">
+  <title>直播间详情 - 虎牙直播 | 蒋瑞龙 24001010210</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/detail.css">
+</head>
+<body class="jiang_page jiang_page--detail">
+
+  <div id="jiang-header-mount"></div>
+
+  <main class="jiang_main">
+    <div class="jiang_container">
+      <nav class="jiang_crumb" id="jiangCrumb">
+        <a href="index.html">首页</a><span>/</span><em>直播间</em>
+      </nav>
+    </div>
+
+    <!-- 详情主体：左播放区 + 右聊天区；数据全部由 js/detail.js 按 URL 中的 id 渲染 -->
+    <div class="jiang_detail jiang_container" id="jiangDetail">
+      <div class="jiang_detail-main">
+        <!-- 播放器容器，内部结构由脚本生成 -->
+        <div class="jiang_player" id="jiangPlayer">
+          <div class="jiang_player-loading">直播间加载中…</div>
+        </div>
+
+        <!-- 直播间信息 -->
+        <section class="jiang_room-info" id="jiangRoomInfo"></section>
+
+        <!-- 主播卡 -->
+        <section class="jiang_anchor-card" id="jiangAnchorCard"></section>
+
+        <!-- 节目单 -->
+        <section class="jiang_detail-block">
+          <h2 class="jiang_detail-block-title">节目单</h2>
+          <ul class="jiang_schedule-list" id="jiangSchedule"></ul>
+        </section>
+      </div>
+
+      <aside class="jiang_detail-side">
+        <!-- 弹幕聊天面板 -->
+        <section class="jiang_chat">
+          <div class="jiang_chat-head">
+            <h2>弹幕互动</h2>
+            <span class="jiang_chat-hint">每 10 秒自动刷新</span>
+          </div>
+          <div class="jiang_chat-list" id="jiangChatList"></div>
+          <form class="jiang_chat-form" id="jiangChatForm" autocomplete="off">
+            <input class="jiang_input" id="jiangChatInput" type="text" maxlength="60" placeholder="登录后发一条弹幕…">
+            <button class="jiang_btn jiang_btn--primary jiang_btn--sm" type="submit">发送</button>
+          </form>
+        </section>
+
+        <!-- 推荐位 -->
+        <section class="jiang_detail-block">
+          <h2 class="jiang_detail-block-title">为你推荐</h2>
+          <div class="jiang_recommend" id="jiangRecommend"></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <div id="jiang-footer-mount"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/detail.js"></script>
+</body>
+</html>

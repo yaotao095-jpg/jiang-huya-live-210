@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<!--
+  文件名：index.html
+  作用：虎牙直播 PC 网站首页——大轮播、AI 智能推荐、分类板块、人气榜单
+  项目：虎牙直播 PC 网站 · 高级网页设计I 大作业
+  作者：蒋瑞龙    学号：24001010210    班级：24002
+  日期：2026-11-26
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="虎牙直播 - 高级网页设计I 大作业，蒋瑞龙 24001010210 24002">
+  <meta name="author" content="蒋瑞龙 24001010210 24002">
+  <title>虎牙直播 - 一起看更精彩 | 蒋瑞龙 24001010210</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body class="jiang_page jiang_page--home">
+
+  <div id="jiang-header-mount"></div>
+
+  <main class="jiang_main">
+    <!-- 一、顶部：大轮播 + 右侧广告位 -->
+    <section class="jiang_hero jiang_container">
+      <div class="jiang_banner" id="jiangBanner">
+        <div class="jiang_banner-track" id="jiangBannerTrack"></div>
+        <button class="jiang_banner-arrow jiang_banner-arrow--prev" id="jiangBannerPrev" type="button" aria-label="上一张">‹</button>
+        <button class="jiang_banner-arrow jiang_banner-arrow--next" id="jiangBannerNext" type="button" aria-label="下一张">›</button>
+        <div class="jiang_banner-dots" id="jiangBannerDots"></div>
+      </div>
+
+      <aside class="jiang_hero-side">
+        <a class="jiang_ad jiang_ad--big" href="category.html?category=lol">
+          <img src="img/banner/banner-02.svg" alt="英雄联盟赛事专区">
+          <div class="jiang_ad-mask">
+            <strong class="jiang_ad-title">Major 赛事专区</strong>
+            <span class="jiang_ad-desc">中文解说 · 全程陪看</span>
+          </div>
+        </a>
+        <div class="jiang_hero-side-row">
+          <a class="jiang_ad" href="register.html">
+            <img src="img/cover/cover-07.svg" alt="新人开播">
+            <div class="jiang_ad-mask">
+              <strong class="jiang_ad-title">我要开播</strong>
+              <span class="jiang_ad-desc">零门槛入驻</span>
+            </div>
+          </a>
+          <a class="jiang_ad" href="rank.html">
+            <img src="img/cover/cover-12.svg" alt="人气榜单">
+            <div class="jiang_ad-mask">
+              <strong class="jiang_ad-title">人气榜单</strong>
+              <span class="jiang_ad-desc">实时排行</span>
+            </div>
+          </a>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 二、AI 智能推荐（调用 DeepSeek 接口） -->
+    <section class="jiang_ai jiang_container" id="jiangAi">
+      <div class="jiang_ai-head">
+        <div>
+          <h2 class="jiang_ai-title">
+            <span class="jiang_ai-badge" id="jiangAiSource"><i></i><span>DeepSeek 已就绪</span></span>
+            AI 帮你想看什么
+          </h2>
+          <p class="jiang_ai-desc">用一句大白话描述心情或想看的内容，AI 会从在播的直播间里挑几个推荐给你。</p>
+        </div>
+        <form class="jiang_ai-form" id="jiangAiForm" autocomplete="off">
+          <input class="jiang_input" id="jiangAiInput" type="text" placeholder="例如：想看操作秀一点的英雄联盟 / 有点困想看点治愈的" maxlength="60">
+          <button class="jiang_btn jiang_btn--primary" type="submit">帮我推荐</button>
+        </form>
+      </div>
+
+      <div class="jiang_ai-chips">
+        <button class="jiang_ai-chip" type="button" data-mood="想看操作秀一点的英雄联盟">操作秀的 LOL</button>
+        <button class="jiang_ai-chip" type="button" data-mood="想放松一下，看点和星秀、户外有关的">放松一下</button>
+        <button class="jiang_ai-chip" type="button" data-mood="想学点技术，看主机游戏或者我的世界">学点技术</button>
+        <button class="jiang_ai-chip" type="button" data-mood="想看热闹的赛事直播">看赛事</button>
+        <button class="jiang_ai-chip" type="button" data-mood="手机上能看的，王者荣耀或者和平精英">手游也行</button>
+      </div>
+
+      <div class="jiang_ai-loading" id="jiangAiLoading">
+        <span></span><span></span><span></span>
+        <em>AI 正在挑直播间…</em>
+      </div>
+
+      <div class="jiang_ai-result" id="jiangAiResult"></div>
+      <p class="jiang_ai-summary" id="jiangAiSummary"></p>
+    </section>
+
+    <!-- 三、分类快捷条 -->
+    <section class="jiang_quick jiang_container">
+      <span class="jiang_quick-label">热门分类</span>
+      <div class="jiang_quick-list" id="jiangQuickList"></div>
+    </section>
+
+    <!-- 四、分类板块：每个一级板块 4 张卡片 -->
+    <div class="jiang_container">
+      <div class="jiang_blocks" id="jiangBlocks"></div>
+    </div>
+
+    <!-- 五、人气榜单 + 主播榜 -->
+    <section class="jiang_rank-strip jiang_container">
+      <div class="jiang_rank-strip-panel">
+        <div class="jiang_rank-strip-head">
+          <h2>人气飙升榜</h2>
+          <a href="rank.html?type=viewers">完整榜单 ›</a>
+        </div>
+        <div class="jiang_rank-list" id="jiangRankRooms"></div>
+      </div>
+      <div class="jiang_rank-strip-panel">
+        <div class="jiang_rank-strip-head">
+          <h2>主播粉丝榜</h2>
+          <a href="rank.html?type=anchors">完整榜单 ›</a>
+        </div>
+        <div class="jiang_rank-list" id="jiangRankAnchors"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="jiang-footer-mount"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

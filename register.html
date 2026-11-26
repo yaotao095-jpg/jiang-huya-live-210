@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<!--
+  文件名：register.html
+  作用：注册页——账号格式校验、密码强度条、Canvas 验证码、调用 /api/auth/register 自动登录
+  项目：虎牙直播 PC 网站 · 高级网页设计I 大作业
+  作者：蒋瑞龙    学号：24001010210    班级：24002
+  日期：2026-11-26
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="蒋瑞龙 24001010210 24002">
+  <title>注册 - 虎牙直播 | 蒋瑞龙 24001010210</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/user.css">
+</head>
+<body class="jiang_page jiang_page--auth">
+
+  <div id="jiang-header-mount"></div>
+
+  <main class="jiang_main jiang_auth-wrap">
+    <div class="jiang_auth">
+      <section class="jiang_auth-brand">
+        <a class="jiang_auth-logo" href="index.html">
+          <img src="img/logo.svg" alt="虎牙直播">
+          <span>虎牙直播</span>
+        </a>
+        <h1 class="jiang_auth-slogan">注册一个账号，<br>找到你的主场</h1>
+        <p class="jiang_auth-desc">注册成功后会自动登录并回到首页，可以立刻关注主播、发弹幕、收藏直播间。</p>
+        <ul class="jiang_auth-points">
+          <li>账号 3-20 位，字母开头，可含数字下划线</li>
+          <li>密码至少 6 位，建议字母与数字混合</li>
+          <li>昵称会显示在弹幕和关注列表里</li>
+        </ul>
+        <p class="jiang_auth-foot">高级网页设计I 大作业 · 蒋瑞龙 24001010210</p>
+      </section>
+
+      <section class="jiang_auth-panel">
+        <div class="jiang_auth-tabs">
+          <a class="jiang_auth-tab" href="login.html">登录</a>
+          <a class="jiang_auth-tab is-active" href="register.html">注册</a>
+        </div>
+
+        <form class="jiang_auth-form is-active" id="jiangRegisterForm" novalidate>
+          <label class="jiang_field">
+            <span>账号</span>
+            <div class="jiang_input-icon">
+              <svg class="jiang_icon" aria-hidden="true"><use href="#jiang-i-user"></use></svg>
+              <input class="jiang_input" id="jiangRegisterUsername" name="username" type="text" placeholder="字母开头，3-20 位" autocomplete="username">
+            </div>
+            <em class="jiang_error-text" data-error="username"></em>
+          </label>
+
+          <label class="jiang_field">
+            <span>昵称</span>
+            <div class="jiang_input-icon">
+              <svg class="jiang_icon" aria-hidden="true"><use href="#jiang-i-star"></use></svg>
+              <input class="jiang_input" id="jiangRegisterNickname" name="nickname" type="text" maxlength="16" placeholder="别人在弹幕里看到的你的名字">
+            </div>
+            <em class="jiang_error-text" data-error="nickname"></em>
+          </label>
+
+          <label class="jiang_field">
+            <span>密码</span>
+            <div class="jiang_input-icon">
+              <svg class="jiang_icon" aria-hidden="true"><use href="#jiang-i-lock"></use></svg>
+              <input class="jiang_input" id="jiangRegisterPassword" name="password" type="password" placeholder="至少 6 位" autocomplete="new-password">
+            </div>
+            <div class="jiang_password-meter"><span id="jiangPasswordBar"></span></div>
+            <em class="jiang_error-text" data-error="password"></em>
+          </label>
+
+          <label class="jiang_field">
+            <span>确认密码</span>
+            <div class="jiang_input-icon">
+              <svg class="jiang_icon" aria-hidden="true"><use href="#jiang-i-lock"></use></svg>
+              <input class="jiang_input" id="jiangRegisterConfirm" name="confirm" type="password" placeholder="再输入一次密码" autocomplete="new-password">
+            </div>
+            <em class="jiang_error-text" data-error="confirm"></em>
+          </label>
+
+          <label class="jiang_field">
+            <span>图形验证码</span>
+            <div class="jiang_captcha-row">
+              <input class="jiang_input" id="jiangRegisterCaptcha" name="captcha" type="text" maxlength="4" placeholder="输入右侧 4 位验证码" autocomplete="off">
+              <canvas class="jiang_captcha-canvas" id="jiangCaptcha" width="120" height="44" title="点击换一张"></canvas>
+              <button class="jiang_captcha-refresh" id="jiangCaptchaRefresh" type="button" title="换一张">换一张</button>
+            </div>
+            <em class="jiang_error-text" data-error="captcha"></em>
+          </label>
+
+          <em class="jiang_error-text jiang_error-text--form" data-error="form"></em>
+
+          <button class="jiang_btn jiang_btn--primary jiang_btn--block jiang_btn--lg" id="jiangRegisterSubmit" type="submit">注 册</button>
+
+          <p class="jiang_auth-agreement">注册即表示同意《虎牙直播用户协议》与《隐私政策》（课程演示项目，不收集真实信息）。</p>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <div id="jiang-footer-mount"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

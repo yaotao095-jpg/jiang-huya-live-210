@@ -1,0 +1,565 @@
+@charset "utf-8";
+/**
+ * 文件名：css/user.css
+ * 作用：登录、注册、"我的"个人中心样式
+ * 项目：虎牙直播 PC 网站 · 高级网页设计I 大作业
+ * 作者：蒋瑞龙    学号：24001010210    班级：24002
+ */
+
+/* ==================== 1. 登录 / 注册 ==================== */
+.jiang_auth {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 0;
+  max-width: 940px;
+  margin: 34px auto 0;
+  border-radius: var(--jiang-radius-l);
+  overflow: hidden;
+  background: #fff;
+  box-shadow: var(--jiang-shadow-2);
+}
+
+/* 左侧品牌区 */
+.jiang_auth-brand {
+  position: relative;
+  padding: 40px 38px;
+  background: linear-gradient(150deg, #171a22, #2b1f18 62%, #4a2a12);
+  color: #fff;
+  overflow: hidden;
+}
+
+.jiang_auth-brand::after {
+  content: "";
+  position: absolute;
+  right: -40px;
+  bottom: -60px;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 106, 0, 0.6), transparent 68%);
+}
+
+.jiang_auth-brand .jiang_logo {
+  margin-bottom: 26px;
+}
+
+.jiang_auth-brand .jiang_logo-text {
+  background: linear-gradient(90deg, #fff, #ffc9a3);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.jiang_auth-slogan {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.45;
+  letter-spacing: 0.5px;
+}
+
+.jiang_auth-slogan em {
+  font-style: normal;
+  color: #ffab63;
+}
+
+.jiang_auth-desc {
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.66);
+}
+
+.jiang_auth-points {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 30px;
+  position: relative;
+  z-index: 1;
+}
+
+.jiang_auth-point {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.jiang_auth-point i {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background: rgba(255, 106, 0, 0.22);
+  color: #ffb877;
+}
+
+/* 右侧表单区 */
+.jiang_auth-panel {
+  padding: 34px 38px 30px;
+}
+
+.jiang_auth-tabs {
+  display: flex;
+  gap: 22px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--jiang-line);
+}
+
+.jiang_auth-tab {
+  position: relative;
+  padding: 0 2px 12px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--jiang-text-3);
+  transition: color 0.2s ease;
+}
+
+.jiang_auth-tab.is-active {
+  color: var(--jiang-text);
+}
+
+.jiang_auth-tab.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--jiang-orange);
+}
+
+.jiang_auth-form {
+  display: none;
+}
+
+.jiang_auth-form.is-active {
+  display: block;
+  animation: jiang_fade-up 0.35s ease both;
+}
+
+/* 带图标的输入框 */
+.jiang_input-icon {
+  position: relative;
+}
+
+.jiang_input-icon .jiang_input {
+  padding-left: 38px;
+}
+
+.jiang_input-icon svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  color: var(--jiang-text-4);
+  pointer-events: none;
+}
+
+.jiang_input-icon:focus-within svg {
+  color: var(--jiang-orange);
+}
+
+/* 图形验证码行 */
+.jiang_captcha-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.jiang_captcha-row .jiang_input {
+  flex: 1;
+}
+
+.jiang_captcha-canvas {
+  flex: none;
+  width: 108px;
+  height: 40px;
+  border-radius: var(--jiang-radius-s);
+  border: 1px solid var(--jiang-line);
+  background: #f7f8fa;
+  cursor: pointer;
+}
+
+.jiang_captcha-tip {
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--jiang-text-4);
+}
+
+/* 记住我 */
+.jiang_checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--jiang-text-2);
+  cursor: pointer;
+  user-select: none;
+}
+
+.jiang_checkbox input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--jiang-orange);
+  cursor: pointer;
+}
+
+.jiang_auth-extra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  font-size: 13px;
+}
+
+.jiang_auth-extra a {
+  color: var(--jiang-text-3);
+}
+
+.jiang_auth-extra a:hover {
+  color: var(--jiang-orange);
+}
+
+.jiang_auth-submit {
+  width: 100%;
+  height: 44px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--jiang-orange), #ff8f3a);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  box-shadow: var(--jiang-shadow-orange);
+  transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.jiang_auth-submit:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px rgba(255, 106, 0, 0.34);
+}
+
+.jiang_auth-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.jiang_auth-foot {
+  margin-top: 16px;
+  font-size: 12px;
+  color: var(--jiang-text-4);
+  text-align: center;
+  line-height: 1.7;
+}
+
+.jiang_demo-accounts {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: var(--jiang-radius-s);
+  background: var(--jiang-line-2);
+  font-size: 11px;
+  color: var(--jiang-text-3);
+  line-height: 1.8;
+}
+
+.jiang_demo-accounts code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #fff;
+  color: var(--jiang-orange);
+  font-family: Consolas, Monaco, monospace;
+}
+
+/* ==================== 2. "我的"个人中心 ==================== */
+.jiang_profile {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 18px;
+  margin-top: 20px;
+  align-items: start;
+}
+
+/* 左：个人信息卡 */
+.jiang_profile-card {
+  padding: 26px 22px;
+  border-radius: var(--jiang-radius-l);
+  background: #fff;
+  box-shadow: var(--jiang-shadow-1);
+  text-align: center;
+  position: sticky;
+  top: calc(var(--jiang-header-h) + 16px);
+}
+
+.jiang_profile-avatar {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid #fff;
+  box-shadow: 0 6px 18px rgba(20, 30, 50, 0.16);
+  background: var(--jiang-line-2);
+}
+
+.jiang_profile-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.jiang_profile-name {
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.jiang_profile-account {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--jiang-text-3);
+}
+
+.jiang_profile-badges {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.jiang_profile-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 18px;
+  padding: 14px 0;
+  border-top: 1px dashed var(--jiang-line);
+  border-bottom: 1px dashed var(--jiang-line);
+}
+
+.jiang_profile-stat strong {
+  display: block;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--jiang-orange);
+}
+
+.jiang_profile-stat span {
+  font-size: 11px;
+  color: var(--jiang-text-3);
+}
+
+.jiang_profile-meta {
+  margin-top: 14px;
+  font-size: 12px;
+  color: var(--jiang-text-3);
+  line-height: 2;
+  text-align: left;
+}
+
+.jiang_profile-meta div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.jiang_profile-meta span:last-child {
+  color: var(--jiang-text);
+  font-weight: 600;
+}
+
+/* 右：内容区 */
+.jiang_profile-main {
+  border-radius: var(--jiang-radius-l);
+  background: #fff;
+  box-shadow: var(--jiang-shadow-1);
+  overflow: hidden;
+}
+
+.jiang_profile-nav {
+  display: flex;
+  gap: 4px;
+  padding: 12px 16px 0;
+  border-bottom: 1px solid var(--jiang-line);
+}
+
+.jiang_profile-tab {
+  position: relative;
+  padding: 8px 16px 14px;
+  font-size: 14px;
+  color: var(--jiang-text-2);
+  transition: color 0.2s ease;
+}
+
+.jiang_profile-tab:hover {
+  color: var(--jiang-orange);
+}
+
+.jiang_profile-tab.is-active {
+  color: var(--jiang-orange);
+  font-weight: 700;
+}
+
+.jiang_profile-tab.is-active::after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--jiang-orange);
+}
+
+.jiang_profile-panel {
+  display: none;
+  padding: 24px;
+}
+
+.jiang_profile-panel.is-active {
+  display: block;
+  animation: jiang_fade-up 0.32s ease both;
+}
+
+.jiang_form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 18px;
+}
+
+.jiang_form-grid .jiang_field--full {
+  grid-column: 1 / -1;
+}
+
+.jiang_form-tip {
+  margin-bottom: 18px;
+  padding: 10px 14px;
+  border-radius: var(--jiang-radius-s);
+  background: var(--jiang-orange-soft);
+  color: #b85400;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.jiang_form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+/* 我的关注 */
+.jiang_follow-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+/* 安全设置项 */
+.jiang_security-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px dashed var(--jiang-line);
+}
+
+.jiang_security-item:last-child {
+  border-bottom: 0;
+}
+
+.jiang_security-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--jiang-orange-soft);
+  color: var(--jiang-orange);
+}
+
+.jiang_security-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.jiang_security-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.jiang_security-desc {
+  font-size: 12px;
+  color: var(--jiang-text-3);
+  margin-top: 2px;
+}
+
+/* ==================== 3. 响应式 ==================== */
+@media (max-width: 980px) {
+  .jiang_auth {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 520px;
+    margin: 20px auto 0;
+  }
+
+  .jiang_auth-brand {
+    padding: 26px 26px 24px;
+  }
+
+  .jiang_auth-slogan {
+    font-size: 20px;
+  }
+
+  .jiang_auth-points {
+    display: none;
+  }
+
+  .jiang_auth-panel {
+    padding: 26px;
+  }
+
+  .jiang_profile {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .jiang_profile-card {
+    position: static;
+  }
+
+  .jiang_follow-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .jiang_form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .jiang_follow-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+/* 个人中心标题与标签栏 */
+.jiang_profile-head {
+  padding: 22px 24px 0;
+  border-bottom: 1px solid var(--jiang-line);
+}
+
+.jiang_profile-title {
+  margin: 0 0 14px;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.jiang_profile-nav {
+  display: flex;
+  gap: 6px;
+}
