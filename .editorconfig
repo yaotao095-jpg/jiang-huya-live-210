@@ -1,0 +1,17 @@
+# 项目规则（rule）—— 统一编码与缩进，提交前编辑器自动生效
+# 作者：蒋瑞龙 24001010210  日期：2026-11-26
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+
+[*.html]
+indent_size = 4
+
+[*.md]
+trim_trailing_whitespace = false

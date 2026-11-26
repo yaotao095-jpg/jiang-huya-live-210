@@ -1,0 +1,22 @@
+# 依赖与运行时产物
+node_modules/
+*.log
+npm-debug.log*
+# 提示词调用日志要进仓库（文档里引用了它）
+!docs/prompts/*.log
+
+# 数据库运行文件（建库脚本见 server/db.js 与 server/seed.js，可按文档重建）
+server/data/*.db
+server/data/*.db-wal
+server/data/*.db-shm
+
+# 环境变量（大模型密钥不进仓库）
+.env
+server/.env
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.tmp

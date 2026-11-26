@@ -1,0 +1,17 @@
+{
+  "name": "huya-live-210",
+  "version": "1.0.0",
+  "private": true,
+  "description": "虎牙直播 PC 网站（高级网页设计I 大作业）—— 原生前端 + Node 原生 http 后端 + SQLite",
+  "author": "蒋瑞龙 <24001010210>",
+  "license": "MIT",
+  "scripts": {
+    "start": "node server/index.js",
+    "seed": "node server/seed.js --force",
+    "db:reset": "node server/seed.js --force",
+    "check": "node --check server/index.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}
