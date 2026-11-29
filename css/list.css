@@ -585,3 +585,90 @@
   background: linear-gradient(135deg, #ffd8b8, #f0a868);
   color: #7a4415;
 }
+
+/* ---------- 主播主页（anchor.html） ---------- */
+.jiang_anchor-hero {
+  margin-bottom: 22px;
+}
+
+.jiang_anchor-hero-card {
+  display: flex;
+  gap: 22px;
+  padding: 26px;
+  border-radius: var(--jiang-radius-l);
+  background: linear-gradient(120deg, #fff4e9, #fff 62%);
+  box-shadow: var(--jiang-shadow-1);
+}
+
+.jiang_anchor-hero-avatar {
+  width: 104px;
+  height: 104px;
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #f2f4f8;
+  box-shadow: 0 8px 22px rgba(255, 106, 0, 0.18);
+}
+
+.jiang_anchor-hero-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.jiang_anchor-hero-body h1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0 8px;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.jiang_badge--lv {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ff9a3c, #ff6a00);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.jiang_anchor-hero-intro {
+  margin: 0 0 14px;
+  max-width: 720px;
+  color: var(--jiang-text-2);
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+
+.jiang_anchor-hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  margin-bottom: 16px;
+  color: var(--jiang-text-3);
+  font-size: 13px;
+}
+
+.jiang_anchor-hero-stats b {
+  margin-right: 4px;
+  color: var(--jiang-text);
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.jiang_anchor-hero-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.jiang_anchor-rooms .jiang_panel-head {
+  margin-bottom: 14px;
+}
+
+@media (max-width: 640px) {
+  .jiang_anchor-hero-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

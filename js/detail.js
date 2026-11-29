@@ -235,6 +235,7 @@
         <div class="jiang_anchor-stats">
           <span>${U.formatCount(anchor.fans)} 粉丝</span>
           <span>${U.formatCount(room.viewers)} 人气</span>
+          <a class="jiang_anchor-more" href="anchor.html?id=${anchor.id}">进主播主页 ›</a>
         </div>
       </div>`;
   }

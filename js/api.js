@@ -156,6 +156,7 @@ window.JiangApi = (function () {
     toggleFollow: (id) => post(`/api/rooms/${id}/follow`, {}),
     follows: () => get('/api/follows'),
     rank: (type = 'viewers', limit = 10) => get(`/api/rank?type=${type}&limit=${limit}`),
+    anchor: (id) => get(`/api/anchors/${id}`),
 
     // AI
     aiStatus: () => get('/api/ai/status', { auth: false }),

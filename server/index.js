@@ -77,6 +77,7 @@ const router = createRouter();
 require('./routes/auth').register(router);
 require('./routes/categories').register(router);
 require('./routes/rooms').register(router);
+require('./routes/anchors').register(router);
 require('./routes/rank').register(router);
 require('./routes/admin').register(router);
 require('./routes/ai').register(router);

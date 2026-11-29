@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<!--
+  文件名：anchor.html
+  作用：主播主页——按 URL 的 ?id= 加载主播资料、粉丝排名与名下全部直播间
+  项目：虎牙直播 PC 网站 · 高级网页设计I 大作业
+  作者：蒋瑞龙    学号：24001010210    班级：24002
+  日期：2026-11-26
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="蒋瑞龙 24001010210 24002">
+  <title>主播主页 - 虎牙直播 | 蒋瑞龙 24001010210</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/list.css">
+</head>
+<body class="jiang_page jiang_page--anchor">
+
+  <div id="jiang-header-mount"></div>
+
+  <main class="jiang_main">
+    <div class="jiang_container">
+      <nav class="jiang_crumb" id="jiangAnchorCrumb">
+        <a href="index.html">首页</a><span>/</span><a href="rank.html?type=anchors">主播榜</a><span>/</span><em>主播主页</em>
+      </nav>
+
+      <!-- 主播资料卡 -->
+      <section class="jiang_anchor-hero" id="jiangAnchorHero"></section>
+
+      <!-- 名下直播间 -->
+      <section class="jiang_anchor-rooms">
+        <div class="jiang_panel-head">
+          <h2>TA 的直播间</h2>
+          <span id="jiangAnchorRoomInfo">按人气从高到低</span>
+        </div>
+        <div class="jiang_grid" id="jiangAnchorRooms"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="jiang-footer-mount"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/anchor.js"></script>
+</body>
+</html>
