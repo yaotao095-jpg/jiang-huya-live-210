@@ -85,7 +85,7 @@ def shade(cell, hex_color):
     tc_pr.append(shd)
 
 
-MAX_IMAGE_HEIGHT_CM = 21.5   # 版心净高约 25cm，留出上方标签与下方图注的空间
+MAX_IMAGE_HEIGHT_CM = 16.8   # 版心净高约 25cm，留出上方标签与下方图注的空间
 
 
 def put_image(doc, filename, width_cm=CONTENT_WIDTH_CM, folder=None):
@@ -268,6 +268,7 @@ heading(doc, "2.1.1　首页", 3)
 label(doc, "首页原图")
 put_image(doc, "huya-home-01.png", folder=REF)
 caption(doc, "图 2-1-1　虎牙直播官网首页（参考原图，2026-11-26 截取）")
+doc.add_page_break()
 label(doc, "首页实现图")
 put_image(doc, "index-top.png")
 caption(doc, "图 2-1-2　本项目的 index.html 首页（首屏）")

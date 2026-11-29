@@ -38,3 +38,4 @@ docs/_*.txt
 docs/_make-shots.mjs
 docs/_shot-tree.bat
 docs/screenshots/_*.png
+docs/_preview/

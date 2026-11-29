@@ -1184,3 +1184,11 @@ svg {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* 关闭动效时取消逐个延迟：延迟本身也是动效，留着会让内容"迟到"才出现 */
+@media (prefers-reduced-motion: reduce) {
+  .jiang_reveal,
+  .jiang_reveal.is-in {
+    transition-delay: 0ms !important;
+  }
+}
