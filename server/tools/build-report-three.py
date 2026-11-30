@@ -111,6 +111,45 @@ def put_image(doc, filename, width_cm=CONTENT_WIDTH_CM, folder=None):
     return p
 
 
+
+def add_table(doc, headers, rows, widths, header_fill="F5F6F8"):
+    """多列表格：首行表头加底色加粗，单元格 9.5pt，行高紧凑，宽度按 Cm 分配"""
+    table = doc.add_table(rows=len(rows) + 1, cols=len(headers))
+    table.style = "Table Grid"
+    table.alignment = WD_TABLE_ALIGNMENT.CENTER
+    table.autofit = False
+    for c, w in enumerate(widths):
+        table.columns[c].width = Cm(w)
+    # 表头跨页重复
+    trPr = table.rows[0]._tr.get_or_add_trPr()
+    tblHeader = OxmlElement("w:tblHeader")
+    tblHeader.set(qn("w:val"), "true")
+    trPr.append(tblHeader)
+    for c, text in enumerate(headers):
+        cell = table.rows[0].cells[c]
+        cell.width = Cm(widths[c])
+        shade(cell, header_fill)
+        p = cell.paragraphs[0]
+        p.paragraph_format.space_before = Pt(2)
+        p.paragraph_format.space_after = Pt(2)
+        r = p.add_run(text)
+        set_cn_font(r, cn="黑体", en="黑体", size=9.5, bold=True)
+    for i, row in enumerate(rows, start=1):
+        for c, text in enumerate(row):
+            cell = table.rows[i].cells[c]
+            cell.width = Cm(widths[c])
+            p = cell.paragraphs[0]
+            p.paragraph_format.space_before = Pt(2)
+            p.paragraph_format.space_after = Pt(2)
+            p.paragraph_format.line_spacing = 1.25
+            r = p.add_run(str(text))
+            set_cn_font(r, size=9.5)
+    note_after = doc.add_paragraph()
+    note_after.paragraph_format.space_before = Pt(2)
+    note_after.paragraph_format.space_after = Pt(2)
+    return table
+
+
 def label(doc, text):
     """模板里的占位标签，例如「首页原图」「接口测试截图」"""
     p = doc.add_paragraph()
@@ -226,7 +265,7 @@ ROWS = [
     ("后端路径", "☑ 全栈（Node 原生 http + SQLite 真库）　　□ Baas　　□ mock"),
     ("AI 编程工具", "DeepSeek Harness（DSH）桌面端，模型 DeepSeek-V4.1-Flash"),
     ("使用大模型", "DeepSeek-chat：站点首页「AI 帮你想看什么」真实调用，不是前端写死的假数据"),
-    ("发布地址", GITEE + "（Public，13 次提交，全部带 feat/fix/docs 前缀）"),
+    ("发布地址", GITEE + "（Public，多次提交全部带 feat/fix/docs 前缀）"),
     ("前台页面数量", "8 个（首页、栏目/列表、内容/详情、排行榜、主播主页、登录、注册、个人中心）"),
     ("JavaScript效果数量和名称", "8 个，包括：① 首页大图轮播 ② 分类下拉面板 ③ 列表筛选/排序/分页 ④ 骨架屏加载 "
                               "⑤ 详情页飘屏弹幕 ⑥ 聊天室 10 秒轮询 ⑦ Canvas 图形验证码 ⑧ 数字滚动与滚动渐显"),
@@ -363,7 +402,7 @@ caption(doc, "图 2-2-6　admin/rooms.html 直播间管理（搜索 + 分页 + �
 heading(doc, "2.2.6　项目发布(二选一）", 3)
 label(doc, "Git 提交记录截图")
 put_image(doc, "shot-git.png", width_cm=14.6)
-caption(doc, "图 2-2-7　git log：13 次提交，按「骨架 → 后端 → 前端公共层 → 前台页面 → 后台与文档」推进，每条都带 feat/fix/docs 前缀")
+caption(doc, "图 2-2-7　git log：按「骨架 → 后端 → 前端公共层 → 前台页面 → 后台与文档」分阶段提交，每条都带 feat/fix/docs 前缀")
 label(doc, "发布网址在线访问截图")
 put_image(doc, "publish-gitee.png", width_cm=14.6)
 caption(doc, f"图 2-2-8　{GITEE}（Public 仓库，未登录即可访问）")
@@ -395,7 +434,42 @@ body(doc, "站点内还接了真实的 LLM 能力：首页「AI 帮你想看什�
           "要求模型从在播直播间里挑 3 个并给出推荐理由，返回 JSON 后前端渲染；"
           "没有配置 Key 时自动降级为本地关键词打分，并在徽标上明确标注来源，避免「假装调用」。")
 
-heading(doc, "（二）项目总结", 2)
+doc.add_page_break()
+heading(doc, "（二）JavaScript 效果与动画清单", 2)
+body(doc, "评分项要求 JS 效果写清用途与触发方式、动画标注触发与时长缓动，这里逐条列出，便于对照源码。")
+
+add_table(
+    doc,
+    ["#", "JS 效果", "用途", "触发方式", "代码位置"],
+    [
+        ["1", "首页大轮播", "活动/赛事主视觉轮播", "进页自动播放，箭头/圆点点击，鼠标悬停暂停", "js/home.js"],
+        ["2", "分类下拉面板", "一次看到全部一级与二级分类", "鼠标移入「分类」160ms 展开，移出收起", "js/layout.js"],
+        ["3", "列表筛选与分页", "按一级/二级分类、关键词、排序翻页", "点击胶囊、输入搜索、点页码，状态同步到地址栏", "js/category.js"],
+        ["4", "骨架屏加载", "接口返回前占位，避免白屏跳动", "fetch 发起即渲染骨架，数据回来替换", "js/utils.js"],
+        ["5", "详情页飘屏弹幕", "模拟真实直播间的弹幕氛围", "进页定时生成，可暂停/恢复，节点上限自动回收", "js/detail.js"],
+        ["6", "弹幕聊天 10 秒轮询", "保持聊天区与数据库同步", "setInterval 10s，页面隐藏时跳过", "js/detail.js"],
+        ["7", "Canvas 验证码", "登录/注册的人机校验", "进页绘制，点击图片或「换一张」重绘", "js/auth.js"],
+        ["8", "数字滚动 + 滚动渐显", "统计数字与卡片入场", "IntersectionObserver 进入视口", "js/utils.js"],
+    ],
+    widths=[0.8, 2.9, 4.3, 4.8, 2.4],
+    header_fill="F6F7F9",
+)
+
+add_table(
+    doc,
+    ["#", "动画", "触发时机", "时长", "缓动"],
+    [
+        ["1", "直播中徽标红点脉冲", "常驻循环", "1.6s 循环", "ease-in-out"],
+        ["2", "骨架屏 shimmer 扫光", "加载态常驻", "1.4s 循环", "linear"],
+        ["3", "飘屏弹幕横向位移", "每条弹幕生成时", "6–10s 随机", "linear"],
+        ["4", "卡片 hover 上浮", "鼠标移入卡片", "0.28s", "cubic-bezier(.2,.7,.3,1)"],
+        ["5", "后台图表描边生长 / 柱状升起", "仪表盘数据渲染后", "0.9s / 0.7s（含 90ms 递延）", "ease-out"],
+    ],
+    widths=[0.8, 4.2, 3.8, 3.2, 3.2],
+    header_fill="F6F7F9",
+)
+
+heading(doc, "（三）项目总结", 2)
 body(doc, "完成情况：按课程要求做到 8 个前台页面 + 4 个后台页面，前后端彻底分离（前端 8090 静态、后端 3000 接口），"
           "数据库为真实 SQLite 八表 264 行数据，接口 29 个且统一 {code,message,data} 响应；"
           "四类数据全部由接口驱动（首页板块、列表筛选、详情与推荐、后台仪表盘），没有一处写死图表；"
