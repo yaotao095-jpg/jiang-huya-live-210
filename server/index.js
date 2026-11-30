@@ -90,8 +90,8 @@ function setCors(res) {
   res.setHeader('Access-Control-Max-Age', '86400');
 }
 
-// ---------------- API 服务 ----------------
-const apiServer = http.createServer(async (req, res) => {
+// ---------------- API 处理（API 服务与静态服务共用，便于同源部署） ----------------
+async function handleApi(req, res) {
   setCors(res);
 
   if (req.method === 'OPTIONS') {
@@ -121,12 +121,22 @@ const apiServer = http.createServer(async (req, res) => {
     console.error('[api] 处理异常：', error);
     if (!res.headersSent) fail(res, 500, 5000, '服务器内部错误');
   }
-});
+}
+
+// ---------------- API 服务（独立 3000 端口） ----------------
+const apiServer = http.createServer(handleApi);
 
 // ---------------- 静态（前端）服务 ----------------
 const webServer = http.createServer((req, res) => {
   const requestUrl = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
   let pathname = decodeURIComponent(requestUrl.pathname);
+
+  // 同一个端口也能访问接口：方便用隧道/云主机对外发布时只有一个地址
+  if (pathname.startsWith('/api/')) {
+    handleApi(req, res);
+    return;
+  }
+
   if (pathname === '/') pathname = '/index.html';
 
   // 目录型地址（如 /admin/）补 index.html

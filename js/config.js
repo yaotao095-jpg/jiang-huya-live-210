@@ -9,12 +9,15 @@
 'use strict';
 
 window.JIANG_CONFIG = (function () {
-  // 前端静态资源在 8090，接口服务在 3000，属于跨源；这里按当前访问的主机名拼接口地址
+  // 本机开发：前端静态 8090、接口 3000，属于跨源，按主机名拼 :3000；
+  // 对外发布（隧道/云主机）时：静态服务本身也挂了 /api/*，直接同源，避免写死端口
   const host = window.location.hostname || '127.0.0.1';
   const protocol = window.location.protocol === 'file:' ? 'http:' : window.location.protocol;
+  const isLocal = ['localhost', '127.0.0.1', '::1', ''].indexOf(host) !== -1;
+  const apiBase = isLocal ? `${protocol}//${host}:3000` : '';
 
   return {
-    apiBase: `${protocol}//${host}:3000`,
+    apiBase,
     siteName: '虎牙直播',
     author: '蒋瑞龙',
     studentNo: '24001010210',
