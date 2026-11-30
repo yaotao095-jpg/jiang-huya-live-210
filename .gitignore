@@ -31,3 +31,10 @@ skills-lock.json
 
 # Word/WPS 打开文档时产生的临时锁文件
 ~$*
+
+# 报告生成过程中的中间产物（截图源文本、终端风格 HTML、临时图）
+docs/_shot/
+docs/_*.txt
+docs/_make-shots.mjs
+docs/_shot-tree.bat
+docs/screenshots/_*.png
