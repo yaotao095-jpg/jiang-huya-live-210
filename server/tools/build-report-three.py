@@ -73,6 +73,11 @@ def heading(doc, text, level=1):
     pf.keep_with_next = True
     run = p.add_run(text)
     set_cn_font(run, cn="黑体", en="黑体", size=sizes[level], bold=True)
+    # 写入大纲级别（不改内置样式，避免自动编号），让 Word 导航窗格/目录能识别层级
+    pPr = p._p.get_or_add_pPr()
+    lvl = OxmlElement("w:outlineLvl")
+    lvl.set(qn("w:val"), str(level - 1))
+    pPr.append(lvl)
     return p
 
 
@@ -221,7 +226,7 @@ ROWS = [
     ("后端路径", "☑ 全栈（Node 原生 http + SQLite 真库）　　□ Baas　　□ mock"),
     ("AI 编程工具", "DeepSeek Harness（DSH）桌面端，模型 DeepSeek-V4.1-Flash"),
     ("使用大模型", "DeepSeek-chat：站点首页「AI 帮你想看什么」真实调用，不是前端写死的假数据"),
-    ("发布地址", GITEE + "（Public，8 次提交）"),
+    ("发布地址", GITEE + "（Public，13 次提交，全部带 feat/fix/docs 前缀）"),
     ("前台页面数量", "8 个（首页、栏目/列表、内容/详情、排行榜、主播主页、登录、注册、个人中心）"),
     ("JavaScript效果数量和名称", "8 个，包括：① 首页大图轮播 ② 分类下拉面板 ③ 列表筛选/排序/分页 ④ 骨架屏加载 "
                               "⑤ 详情页飘屏弹幕 ⑥ 聊天室 10 秒轮询 ⑦ Canvas 图形验证码 ⑧ 数字滚动与滚动渐显"),
@@ -230,7 +235,7 @@ ROWS = [
     ("后台管理实体数量", "3 个实体（直播间 / 主播 / 用户）+ 数据概览仪表盘"),
     ("扩展功能或技术", "手写 SVG 图表（折线/环形/柱状，非 ECharts）、40 个 SVG sprite 图标、Canvas 验证码、"
                   "scrypt 加盐哈希 + HMAC 签名 token、DeepSeek LLM 推荐、骨架屏与图片懒加载"),
-    ("开发起止时间", "2026 年 11 月 26 日　至　　2026 年 11 月 29 日"),
+    ("开发起止时间", "2026 年 11 月 26 日　至　　2026 年 11 月 30 日"),
 ]
 
 table = doc.add_table(rows=len(ROWS), cols=2)
@@ -358,7 +363,7 @@ caption(doc, "图 2-2-6　admin/rooms.html 直播间管理（搜索 + 分页 + �
 heading(doc, "2.2.6　项目发布(二选一）", 3)
 label(doc, "Git 提交记录截图")
 put_image(doc, "shot-git.png", width_cm=14.6)
-caption(doc, "图 2-2-7　git log：8 次提交，按「骨架 → 后端 → 前端公共层 → 前台页面 → 后台与文档」推进")
+caption(doc, "图 2-2-7　git log：13 次提交，按「骨架 → 后端 → 前端公共层 → 前台页面 → 后台与文档」推进，每条都带 feat/fix/docs 前缀")
 label(doc, "发布网址在线访问截图")
 put_image(doc, "publish-gitee.png", width_cm=14.6)
 caption(doc, f"图 2-2-8　{GITEE}（Public 仓库，未登录即可访问）")
@@ -409,7 +414,7 @@ body(doc, "收获：真正理解了前后端分离的边界（前端只管渲染
 p = doc.add_paragraph()
 p.paragraph_format.space_before = Pt(24)
 p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-r = p.add_run(f"作者：{NAME}（{STUDENT_NO}）　　2026 年 11 月 29 日")
+r = p.add_run(f"作者：{NAME}（{STUDENT_NO}）　　2026 年 11 月 30 日")
 set_cn_font(r, size=11)
 
 doc.save(OUT)

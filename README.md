@@ -156,12 +156,12 @@ huya-live-210/
 | 列表与详情 | `category.html` 列表（筛选/搜索/排序/分页）→ `detail.html?id=` 详情，详情内容多于列表 |
 | JS 效果 | 轮播、mega 下拉、骨架屏、搜索排序分页、Canvas 验证码、数字滚动、滚动渐显、回到顶部 |
 | 动画 | 飘屏弹幕移动、卡片 hover 上浮、图表描边生长 / 柱状升起、toast 滑入、骨架屏微光 |
-| 数据与接口 | SQLite 真库、28 个接口、RESTful、统一 `{code,message,data}` |
+| 数据与接口 | SQLite 真库、29 个接口、RESTful、统一 `{code,message,data}` |
 | 登录注册 | scrypt 加盐存储、HMAC token、图形验证码、注册后自动登录 |
 | 后台管理 | 3 个实体增删改查 + 搜索 + 分页，未登录整页拦截 |
 | 图表 | 手写 SVG 折线 / 环形 / 柱状，数据全部来自 `/api/admin/stats/overview` |
 | LLM 调用 | 真调 DeepSeek，返回 JSON 推荐理由，失败自动降级到本地规则 |
-| 开发过程记录 | [`docs/开发过程记录.md`](docs/开发过程记录.md) |
+| 开发过程记录 | [`docs/devlog.md`](docs/devlog.md) |
 | 提示词记录 | [`docs/提示词记录.md`](docs/提示词记录.md)（14 条）+ `docs/prompts/ai-calls.log` |
 | 项目发布 | Gitee 公开仓库：https://gitee.com/jiang-ruilong/jiang-huya-live-210 |
 

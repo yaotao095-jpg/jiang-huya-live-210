@@ -353,7 +353,7 @@ table(
         ['12', '后台管理', '3 个实体完整增删改查 + 关键词搜索 + 分页；未登录或非管理员直接换成拦截页；内置 admin 不可删除降权'],
         ['13', '图表', '3 个手写 SVG 图表（折线、环形、柱状），数据全部来自 /api/admin/stats/overview 的真实查询结果'],
         ['14', 'LLM 调用', '服务端真调 DeepSeek（deepseek-chat），返回 JSON 解析后渲染推荐卡；无 key 或调用失败降级本地规则并在徽章上标明'],
-        ['15', '开发过程记录', '6 次有意义的提交，docs/开发过程记录.md 记录选题、踩坑与复盘'],
+        ['15', '开发过程记录', '6 次有意义的提交，docs/devlog.md 记录选题、踩坑与复盘'],
         ['16', '视频与报告', '本报告 + 1~3 分钟演示视频（本人出镜讲解，随作业一并提交）'],
         ['17', '项目发布', 'Gitee 公开仓库 https://gitee.com/jiang-ruilong/jiang-huya-live-210，含完整提交历史'],
         ['18', '扩展', 'AI 智能推荐、四路线图表、骨架屏、滚动渐显、Canvas 验证码、飘屏弹幕、聊天轮询'],
@@ -399,7 +399,7 @@ code('''jiang-huya-live-210/
 ├─ server/           index.js db.js seed.js
 │                    lib/（router.js auth.js reply.js） routes/（auth categories rooms rank ai admin）
 │                    data/huya.db   tools/（gen-assets.js gen-user-avatars.js build-report.py）
-├─ docs/             数据库设计.md 接口文档.md 开发过程记录.md 提示词记录.md
+├─ docs/             24001010210-蒋瑞龙-database.md 24001010210-蒋瑞龙-interface.md devlog.md 24001010210-蒋瑞龙-prompt.md
 │                    prompts/ai-calls.log  screenshots/*.png  reference/*.png
 ├─ README.md  package.json  .gitignore  .editorconfig  server.env.example''')
 para('约定：首页固定命名为 index.html；图片全部放在 img 下并按用途分子目录；目录名与文件名一律英文小写或小驼峰，不使用中文。', indent=True)
@@ -693,7 +693,7 @@ table(
     widths=[0.9, 5.8, 8.7],
     font_size=8.5,
 )
-para('详细的踩坑与取舍记录在 docs/开发过程记录.md，其中包括：80/8080 端口被 Java 占用后改用 8090、'
+para('详细的踩坑与取舍记录在 docs/devlog.md，其中包括：80/8080 端口被 Java 占用后改用 8090、'
      '图表与页面 CSS 类名对不齐导致的整页错乱、无头浏览器截图时动画被冻结在中间帧、以及 token 存进 localStorage 时忘记 JSON.stringify 导致的连环 4010。')
 
 # ==================== 八、AI 使用说明 ====================
