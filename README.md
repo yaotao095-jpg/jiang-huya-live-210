@@ -162,8 +162,8 @@ huya-live-210/
 | 图表 | 手写 SVG 折线 / 环形 / 柱状，数据全部来自 `/api/admin/stats/overview` |
 | LLM 调用 | 真调 DeepSeek，返回 JSON 推荐理由，失败自动降级到本地规则 |
 | 开发过程记录 | [`docs/devlog.md`](docs/devlog.md) |
-| 提示词记录 | [`docs/提示词记录.md`](docs/提示词记录.md)（14 条）+ `docs/prompts/ai-calls.log` |
-| 项目发布 | Gitee 公开仓库：https://gitee.com/jiang-ruilong/jiang-huya-live-210 |
+| 提示词记录 | [`docs/24001010210-蒋瑞龙-prompt.md`](docs/24001010210-蒋瑞龙-prompt.md)（18 条：14 条开发 + 4 条站点内调用）+ `docs/prompts/ai-calls.log` |
+| 项目发布 | Gitee 公开仓库：https://gitee.com/jiang-ruilong/jiang-huya-live-210（主）<br>GitHub 镜像：https://github.com/yaotao095-jpg/jiang-huya-live-210 |
 
 ## 八、已知限制
 
