@@ -813,3 +813,12 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* 首页 4 列小区块里，分类信息已由区块标题和标签行表达，meta 行只留主播名，避免长名字被截成省略号 */
+.jiang_block .jiang_room-meta .jiang_room-cat {
+  display: none;
+}
+
+.jiang_block .jiang_room-meta .jiang_anchor-name {
+  max-width: 100%;
+}

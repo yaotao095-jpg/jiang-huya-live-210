@@ -1,0 +1,459 @@
+{
+  "source": "https://www.huya.com/cache.php?m=LiveList&do=getLiveListByPage",
+  "fetchedAt": "2026-12-09 21:40:57",
+  "note": "虎牙公开列表接口的真实快照：房间标题、主播名、分类、人气、封面、头像均为抓取结果；粉丝数与点赞数按人气推算，仅用于课程演示。",
+  "anchors": [
+    {
+      "name": "Letme严君泽",
+      "avatar": "huya-a01.jpg",
+      "level": 31,
+      "fans": 10193224,
+      "intro": "解说杯正赛"
+    },
+    {
+      "name": "微竞-芜湖神【0172】",
+      "avatar": "huya-a02.jpg",
+      "level": 33,
+      "fans": 9814938,
+      "intro": "大逃杀！最后的视觉盛宴狂欢！"
+    },
+    {
+      "name": "AmazingJ",
+      "avatar": "huya-a03.jpg",
+      "level": 24,
+      "fans": 9719195,
+      "intro": "明天 天津面试"
+    },
+    {
+      "name": "AG绝迹",
+      "avatar": "huya-a04.jpg",
+      "level": 20,
+      "fans": 7888499,
+      "intro": "超粉4倍亲密度啦"
+    },
+    {
+      "name": "AG宠儿",
+      "avatar": "huya-a05.jpg",
+      "level": 28,
+      "fans": 5662890,
+      "intro": "跟大家聊聊天"
+    },
+    {
+      "name": "Karsamzing苏弟",
+      "avatar": "huya-a06.jpg",
+      "level": 30,
+      "fans": 12743497,
+      "intro": "厦门逛逛"
+    },
+    {
+      "name": "cxy0714",
+      "avatar": "huya-a07.jpg",
+      "level": 21,
+      "fans": 10801699,
+      "intro": "亚服冲分"
+    },
+    {
+      "name": "杨齐家丶",
+      "avatar": "huya-a08.jpg",
+      "level": 28,
+      "fans": 20159559,
+      "intro": "双人扶贫"
+    },
+    {
+      "name": "77天赋少女",
+      "avatar": "huya-a09.jpg",
+      "level": 34,
+      "fans": 2135070,
+      "intro": "做哥哥的妲己/HW俱乐部"
+    },
+    {
+      "name": "RASH悲喜",
+      "avatar": "huya-a10.jpg",
+      "level": 32,
+      "fans": 14729782,
+      "intro": "60进30最后一天"
+    },
+    {
+      "name": "4AM小海xx",
+      "avatar": "huya-a11.jpg",
+      "level": 32,
+      "fans": 10715754,
+      "intro": "晚上7点-9点璞玉计划！"
+    },
+    {
+      "name": "微竞-我是桶子哥",
+      "avatar": "huya-a12.jpg",
+      "level": 24,
+      "fans": 1761493,
+      "intro": "大家一定会在背后顶我的"
+    },
+    {
+      "name": "老鬼-MG",
+      "avatar": "huya-a13.jpg",
+      "level": 28,
+      "fans": 2568939,
+      "intro": "【5倍亲密】马上全收集"
+    },
+    {
+      "name": "仙女-好运FM",
+      "avatar": "huya-a14.jpg",
+      "level": 23,
+      "fans": 11208771,
+      "intro": "珍惜每一次不期而遇~【FM】"
+    },
+    {
+      "name": "仙女-初恋Fm",
+      "avatar": "huya-a15.jpg",
+      "level": 27,
+      "fans": 10989947,
+      "intro": "三分钟一把 巨爽巨解压"
+    },
+    {
+      "name": "彡彡九户外",
+      "avatar": "huya-a16.jpg",
+      "level": 29,
+      "fans": 14310097,
+      "intro": "徒步3号线起点到终点"
+    },
+    {
+      "name": "天九-798",
+      "avatar": "huya-a17.jpg",
+      "level": 31,
+      "fans": 8420185,
+      "intro": "创造营第三季天九"
+    },
+    {
+      "name": "周星星",
+      "avatar": "huya-a18.jpg",
+      "level": 24,
+      "fans": 1511836,
+      "intro": "【周星星】星爷经典不间断"
+    },
+    {
+      "name": "武林萌主唐小姐",
+      "avatar": "huya-a19.jpg",
+      "level": 29,
+      "fans": 1451596,
+      "intro": "大家好 我曾小咸又回来啦"
+    },
+    {
+      "name": "广州TTG鹤辞",
+      "avatar": "huya-a20.jpg",
+      "level": 31,
+      "fans": 5896099,
+      "intro": "播一会儿"
+    },
+    {
+      "name": "Y0白【CC】",
+      "avatar": "huya-a21.jpg",
+      "level": 26,
+      "fans": 3842836,
+      "intro": "🐖第一骚麦麦永远不死"
+    },
+    {
+      "name": "小小痕y",
+      "avatar": "huya-a22.jpg",
+      "level": 20,
+      "fans": 3807804,
+      "intro": "国1老虎有位秒上"
+    },
+    {
+      "name": "Suk",
+      "avatar": "huya-a23.jpg",
+      "level": 20,
+      "fans": 15517455,
+      "intro": "今天下几分~"
+    },
+    {
+      "name": "和平精英地铁逃生赛事",
+      "avatar": "huya-a24.jpg",
+      "level": 34,
+      "fans": 2865799,
+      "intro": "和平精英地铁逃生摸金杯S7"
+    },
+    {
+      "name": "渝乐",
+      "avatar": "huya-a25.jpg",
+      "level": 28,
+      "fans": 2198226,
+      "intro": "5亿，毒号来袭"
+    }
+  ],
+  "rooms": [
+    {
+      "roomNo": "518518",
+      "title": "解说杯正赛",
+      "category": "lol",
+      "anchor": 1,
+      "viewers": 2424101,
+      "likes": 77571,
+      "tags": "英雄联盟,白金精选",
+      "description": "解说杯正赛 数据抓取自虎牙公开列表接口，仅作课程演示。",
+      "cover": "img/cover/huya-01.jpg"
+    },
+    {
+      "roomNo": "353322",
+      "title": "大逃杀！最后的视觉盛宴狂欢！",
+      "category": "lol",
+      "anchor": 2,
+      "viewers": 2334033,
+      "likes": 74689,
+      "tags": "英雄联盟,魅力新星",
+      "description": "大逃杀！最后的视觉盛宴狂欢！ 数据抓取自虎牙公开列表接口，仅作课程演示。",
+      "cover": "img/cover/huya-02.jpg"
+    },
+    {
+      "roomNo": "707",
+      "title": "明天 天津面试",
+      "category": "lol",
+      "anchor": 3,
+      "viewers": 2311237,
+      "likes": 73959,
+      "tags": "英雄联盟,白金精选",
+      "description": "明天 天津面试 数据抓取自虎牙公开列表接口，仅作课程演示。",
+      "cover": "img/cover/huya-03.jpg"
+    },
+    {
+      "roomNo": "115959",
+      "title": "超粉4倍亲密度啦",
+      "category": "cs2",
+      "anchor": 4,
+      "viewers": 1875357,
+      "likes": 60011,
+      "tags": "穿越火线,超级明星",
+      "description": "超粉4倍亲密度啦 数据抓取自虎牙公开列表接口，仅作课程演示。",
+      "cover": "img/cover/huya-04.jpg"
+    },
+    {
+      "roomNo": "11424",
+      "title": "跟大家聊聊天",
+      "category": "cs2",
+      "anchor": 5,
+      "viewers": 1345450,
+      "likes": 43054,
+      "tags": "穿越火线,职业选手",
+      "description": "跟大家聊聊天 数据抓取自虎牙公开列表接口，仅作课程演示。",
+      "cover": "img/cover/huya-05.jpg"
+    },
+    {
+      "roomNo": "116864",
+      "title": "厦门逛逛",
+      "category": "valorant",
+      "anchor": 6,
+      "viewers": 3031309,
+      "likes": 97001,
+      "tags": "无畏契约,白金精选",
+      "description": "厦门逛逛 数据抓取自虎牙公开列表接口，仅作课程演示。",
+      "cover": "img/cover/huya-06.jpg"
+    },
+    {
+      "roomNo": "770714",
+      "title": "亚服冲分",
+      "category": "valorant",
+      "anchor": 7,
+      "viewers": 2568976,
+      "likes": 82207,
+      "tags": "无畏契约,超级明星",
+      "description": "亚服冲分 数据抓取自虎牙公开列表接口，仅作课程演示。",
+      "cover": "img/cover/huya-07.jpg"
+    },
+    {
+      "roomNo": "60066",
+      "title": "双人扶贫",
+      "category": "delta",
+      "anchor": 8,
+      "viewers": 4797038,
+      "likes": 153505,
+      "tags": "三角洲行动,超级明星",
+      "description": "双人扶贫 数据抓取自虎牙公开列表接口，仅作课程演示。",
+      "cover": "img/cover/huya-08.jpg"
+    },
+    {
+      "roomNo": "61127",
+      "title": "做哥哥的妲己/HW俱乐部",
+      "category": "delta",
+      "anchor": 9,
+      "viewers": 505493,
+      "likes": 16175,
+      "tags": "三角洲行动,飞哥冠名",
+      "description": "做哥哥的妲己/HW俱乐部 数据抓取自虎牙公开列表接口，仅作课程演示。",
+      "cover": "img/cover/huya-09.jpg"
+    },
+    {
+      "roomNo": "988",
+      "title": "60进30最后一天",
+      "category": "pubg",
+      "anchor": 10,
+      "viewers": 3504234,
+      "likes": 112135,
+      "tags": "天天吃鸡,大神精选",
+      "description": "60进30最后一天 数据抓取自虎牙公开列表接口，仅作课程演示。",
+      "cover": "img/cover/huya-10.jpg"
+    },
+    {
+      "roomNo": "791185",
+      "title": "晚上7点-9点璞玉计划！",
+      "category": "pubg",
+      "anchor": 11,
+      "viewers": 2548513,
+      "likes": 81552,
+      "tags": "天天吃鸡,大神精选",
+      "description": "晚上7点-9点璞玉计划！ 数据抓取自虎牙公开列表接口，仅作课程演示。",
+      "cover": "img/cover/huya-11.jpg"
+    },
+    {
+      "roomNo": "122294",
+      "title": "大家一定会在背后顶我的",
+      "category": "mc",
+      "anchor": 12,
+      "viewers": 416546,
+      "likes": 13329,
+      "tags": "我的世界,魅力新星",
+      "description": "大家一定会在背后顶我的 数据抓取自虎牙公开列表接口，仅作课程演示。",
+      "cover": "img/cover/huya-12.jpg"
+    },
+    {
+      "roomNo": "705112",
+      "title": "【5倍亲密】马上全收集",
+      "category": "rust",
+      "anchor": 13,
+      "viewers": 608795,
+      "likes": 19481,
+      "tags": "主机游戏,头号玩家",
+      "description": "【5倍亲密】马上全收集 数据抓取自虎牙公开列表接口，仅作课程演示。",
+      "cover": "img/cover/huya-13.jpg"
+    },
+    {
+      "roomNo": "378",
+      "title": "珍惜每一次不期而遇~【FM】",
+      "category": "star",
+      "anchor": 14,
+      "viewers": 2665898,
+      "likes": 85308,
+      "tags": "交友,交友之星",
+      "description": "珍惜每一次不期而遇~【FM】 数据抓取自虎牙公开列表接口，仅作课程演示。",
+      "cover": "img/cover/huya-14.jpg"
+    },
+    {
+      "roomNo": "723",
+      "title": "三分钟一把 巨爽巨解压",
+      "category": "star",
+      "anchor": 15,
+      "viewers": 2613797,
+      "likes": 83641,
+      "tags": "交友,交友之星",
+      "description": "三分钟一把 巨爽巨解压 数据抓取自虎牙公开列表接口，仅作课程演示。",
+      "cover": "img/cover/huya-15.jpg"
+    },
+    {
+      "roomNo": "485503",
+      "title": "徒步3号线起点到终点",
+      "category": "outdoor",
+      "anchor": 16,
+      "viewers": 3404309,
+      "likes": 108937,
+      "tags": "户外,魅力新星",
+      "description": "徒步3号线起点到终点 数据抓取自虎牙公开列表接口，仅作课程演示。",
+      "cover": "img/cover/huya-16.jpg"
+    },
+    {
+      "roomNo": "99798",
+      "title": "创造营第三季天九",
+      "category": "outdoor",
+      "anchor": 17,
+      "viewers": 2001949,
+      "likes": 64062,
+      "tags": "户外,魅力新星",
+      "description": "创造营第三季天九 数据抓取自虎牙公开列表接口，仅作课程演示。",
+      "cover": "img/cover/huya-17.jpg"
+    },
+    {
+      "roomNo": "11342412",
+      "title": "【周星星】星爷经典不间断",
+      "category": "watch",
+      "anchor": 18,
+      "viewers": 357104,
+      "likes": 11427,
+      "tags": "一起看,爽片安利",
+      "description": "【周星星】星爷经典不间断 数据抓取自虎牙公开列表接口，仅作课程演示。",
+      "cover": "img/cover/huya-18.jpg"
+    },
+    {
+      "roomNo": "11336726",
+      "title": "大家好 我曾小咸又回来啦",
+      "category": "watch",
+      "anchor": 19,
+      "viewers": 342761,
+      "likes": 10968,
+      "tags": "一起看",
+      "description": "大家好 我曾小咸又回来啦 数据抓取自虎牙公开列表接口，仅作课程演示。",
+      "cover": "img/cover/huya-19.jpg"
+    },
+    {
+      "roomNo": "152753",
+      "title": "播一会儿",
+      "category": "honor",
+      "anchor": 20,
+      "viewers": 1400976,
+      "likes": 44831,
+      "tags": "王者荣耀,职业选手",
+      "description": "播一会儿 数据抓取自虎牙公开列表接口，仅作课程演示。",
+      "cover": "img/cover/huya-20.jpg"
+    },
+    {
+      "roomNo": "30846379",
+      "title": "🐖第一骚麦麦永远不死",
+      "category": "honor",
+      "anchor": 21,
+      "viewers": 912104,
+      "likes": 29187,
+      "tags": "王者荣耀",
+      "description": "🐖第一骚麦麦永远不死 数据抓取自虎牙公开列表接口，仅作课程演示。",
+      "cover": "img/cover/huya-21.jpg"
+    },
+    {
+      "roomNo": "31440683",
+      "title": "国1老虎有位秒上",
+      "category": "honor",
+      "anchor": 22,
+      "viewers": 903763,
+      "likes": 28920,
+      "tags": "王者荣耀",
+      "description": "国1老虎有位秒上 数据抓取自虎牙公开列表接口，仅作课程演示。",
+      "cover": "img/cover/huya-22.jpg"
+    },
+    {
+      "roomNo": "791120",
+      "title": "今天下几分~",
+      "category": "peace",
+      "anchor": 23,
+      "viewers": 3691775,
+      "likes": 118136,
+      "tags": "和平精英,魅力新星",
+      "description": "今天下几分~ 数据抓取自虎牙公开列表接口，仅作课程演示。",
+      "cover": "img/cover/huya-23.jpg"
+    },
+    {
+      "roomNo": "660007",
+      "title": "和平精英地铁逃生摸金杯S7",
+      "category": "peace",
+      "anchor": 24,
+      "viewers": 679476,
+      "likes": 21743,
+      "tags": "和平精英",
+      "description": "和平精英地铁逃生摸金杯S7 数据抓取自虎牙公开列表接口，仅作课程演示。",
+      "cover": "img/cover/huya-24.jpg"
+    },
+    {
+      "roomNo": "652539",
+      "title": "5亿，毒号来袭",
+      "category": "chess",
+      "anchor": 25,
+      "viewers": 520530,
+      "likes": 16656,
+      "tags": "欢乐斗地主",
+      "description": "5亿，毒号来袭 数据抓取自虎牙公开列表接口，仅作课程演示。",
+      "cover": "img/cover/huya-25.jpg"
+    }
+  ]
+}

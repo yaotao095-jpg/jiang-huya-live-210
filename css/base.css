@@ -814,6 +814,7 @@ svg {
   margin-top: 8px;
   font-size: 12px;
   color: var(--jiang-text-3);
+  min-width: 0;
 }
 
 .jiang_room-meta .jiang_anchor {
@@ -821,12 +822,35 @@ svg {
   align-items: center;
   gap: 5px;
   color: var(--jiang-text-2);
+  min-width: 0;
+  flex: 0 1 auto;
+  overflow: hidden;
 }
 
 .jiang_room-meta .jiang_anchor img {
   width: 18px;
   height: 18px;
   border-radius: 50%;
+  flex: none;
+}
+
+/* 主播名和分类都单行省略，窄屏下也不会挤成竖排 */
+.jiang_anchor-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.jiang_room-cat {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.jiang_room-cat::before {
+  content: '· ';
 }
 
 .jiang_room-tags {

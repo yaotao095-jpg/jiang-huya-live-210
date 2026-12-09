@@ -32,7 +32,6 @@
     if (!host) return;
 
     const totals = data.totals || {};
-    const last = (data.trend || []).at(-1) || {};
     const prev = (data.trend || []).at(-2) || {};
 
     host.innerHTML = [
@@ -58,7 +57,7 @@
         icon: 'send',
         label: '弹幕总量',
         value: totals.danmaku ?? 0,
-        hint: last.newUsers !== undefined ? `今日新增用户 ${last.newUsers}` : '全站累计',
+        hint: `今日新增 ${totals.newDanmaku ?? 0} 条`,
       }),
     ].join('');
 

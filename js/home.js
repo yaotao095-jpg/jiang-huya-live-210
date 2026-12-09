@@ -20,18 +20,20 @@
     const dots = U.$('#jiangBannerDots');
     if (!track || !dots || rooms.length === 0) return;
 
-    const banners = [
-      { tag: '活动', title: '虎牙直播 · 年度盛典', desc: '百位主播同台竞技，弹幕抽奖赢周边', href: 'rank.html' },
-      { tag: '赛事', title: 'Major 新加坡站 火热进行', desc: 'CS2 顶级赛事，中文解说全程陪看', href: 'category.html?category=cs2' },
-      { tag: '新人', title: '新人主播扶持计划', desc: '开播即享流量扶持，零门槛加入虎牙', href: 'profile.html' },
-      { tag: '手游', title: '王者荣耀 巅峰赛冲刺', desc: '国服顶尖对决，边打边讲思路', href: 'category.html?category=honor' },
-    ];
+    // 轮播文案跟真实直播间一致：分类做标签，标题用直播间名，副标题放主播和人气
+    const banners = rooms.slice(0, 4).map((room) => ({
+      tag: room.categoryName || '直播',
+      title: room.title,
+      desc: `${room.anchorName} · ${U.formatCount(room.viewers)} 人在看`,
+      href: `detail.html?id=${room.id}`,
+      anchor: room.anchorName,
+    }));
 
     track.innerHTML = banners
       .map(
         (item, index) => `
         <a class="jiang_banner-item${index === 0 ? ' is-active' : ''}" href="${item.href}">
-          <img src="img/banner/banner-0${index + 1}.svg" alt="${U.escapeHtml(item.title)}">
+          <img src="img/banner/banner-0${index + 1}.jpg" alt="${U.escapeHtml(item.title)}">
           <div class="jiang_banner-mask">
             <span class="jiang_banner-tag">${U.escapeHtml(item.tag)}</span>
             <h2 class="jiang_banner-title">${U.escapeHtml(item.title)}</h2>

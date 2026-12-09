@@ -40,9 +40,12 @@ function register(router) {
       users: db.prepare('SELECT COUNT(*) AS c FROM users').get().c,
       danmaku: db.prepare('SELECT COUNT(*) AS c FROM danmaku').get().c,
       viewers: db.prepare('SELECT COALESCE(SUM(viewers), 0) AS c FROM rooms').get().c,
-      // 近 7 天新增用户，用于统计卡片的副标题
+      // 近 7 天新增用户、近 24 小时新增弹幕，用于统计卡片的副标题
       newUsers: db
         .prepare("SELECT COUNT(*) AS c FROM users WHERE created_at >= datetime('now', '-7 day')")
+        .get().c,
+      newDanmaku: db
+        .prepare("SELECT COUNT(*) AS c FROM danmaku WHERE created_at >= datetime('now', '-1 day')")
         .get().c,
     };
 
@@ -139,7 +142,7 @@ function register(router) {
       .run(
         String(body.roomNo),
         String(body.title),
-        String(body.cover || 'img/cover/cover-01.svg'),
+        String(body.cover || 'img/cover/huya-01.jpg'),
         Number(body.categoryId),
         Number(body.anchorId),
         Number(body.viewers || 0),

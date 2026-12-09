@@ -176,10 +176,9 @@ window.JiangUtil = (function () {
           <div class="jiang_room-meta">
             <span class="jiang_anchor">
               <img src="${escapeHtml(room.anchorAvatar || 'img/avatar/a01.svg')}" alt="${escapeHtml(room.anchorName)}">
-              ${escapeHtml(room.anchorName)}
+              <span class="jiang_anchor-name">${escapeHtml(room.anchorName)}</span>
             </span>
-            <span>·</span>
-            <span>${escapeHtml(room.categoryName)}</span>
+            <span class="jiang_room-cat">${escapeHtml(room.categoryName)}</span>
           </div>
           <div class="jiang_room-tags">${tags}</div>
         </div>

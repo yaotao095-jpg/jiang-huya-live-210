@@ -70,7 +70,7 @@ https://mcp.supabase.com/mcp?project_ref=<你的项目ref>
 
 课程要求写的是「本地数据库、云平台或 **mock** 三者任选其一」，并没有强制 Supabase。本项目的现状是：
 
-- 真实落盘的 **SQLite**：`server/data/huya.db`，8 张表（users / categories / anchors / rooms / schedules / danmaku / follows / stats_daily），有外键、有 4 个索引、有 18 直播间 + 141 条弹幕 + 14 天统计的真实种子数据；
+- 真实落盘的 **SQLite**：`server/data/huya.db`，8 张表（users / categories / anchors / rooms / schedules / danmaku / follows / stats_daily），有外键、有 4 个索引、有 25 个直播间 + 200 条弹幕 + 14 天统计的真实快照数据；
 - 手写的 **28 个接口**：统一 `{code,message,data}`、RESTful、自己实现的 token 鉴权与后台权限校验。
 
 这两块正好对应评分项「数据与接口」「登录注册」「后台管理」。如果换成 Supabase 的自动 REST：

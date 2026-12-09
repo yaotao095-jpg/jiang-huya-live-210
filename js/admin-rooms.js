@@ -163,7 +163,7 @@
         </label>
         <label class="jiang_field">
           <span>封面图路径</span>
-          <input class="jiang_input" name="cover" value="${U.escapeHtml(room?.cover || 'img/cover/cover-05.svg')}" placeholder="img/cover/cover-05.svg">
+          <input class="jiang_input" name="cover" value="${U.escapeHtml(room?.cover || 'img/cover/huya-05.jpg')}" placeholder="img/cover/huya-05.jpg">
         </label>
         <label class="jiang_field">
           <span>直播状态</span>

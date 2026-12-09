@@ -20,7 +20,7 @@
 2. **路由**：没用 Express，自己写了 30 行的 `server/lib/router.js`，把 `/api/rooms/:id` 编译成正则取参数，实现 `req/res` 的极简封装。目的是"前后端分离 + 自己写接口"这一点能站得住。
 3. **统一响应**：`server/lib/reply.js` 定死 `{code,message,data}` 和 6 个错误码，所有接口只调用 `ok()` / `fail()`，前端 `js/api.js` 也按这个格式统一处理。
 4. **登录**：`crypto.scryptSync` 加盐哈希，比对用 `timingSafeEqual`；token 自己签（base64url 载荷 + HMAC-SHA256，7 天有效），不引 JWT 库。
-5. **种子数据**：`server/seed.js` 写死 18 个直播间、12 位主播、17 个分类、141 条弹幕、14 天统计，`npm run seed --force` 一键重建，保证演示环境随时能恢复。
+5. **种子数据**：`server/seed.js` 建 8 张表，写入 17 个分类、25 个直播间、25 位主播、75 条节目单、200 条弹幕、14 天统计（合计 364 行），`npm run seed --force` 一键重建；有 `server/data/snapshot.json` 时优先用里面的真实快照。
 
 ### 踩坑：8080 端口被 Java 占着
 
@@ -31,7 +31,7 @@
 ## 四、前端（11 月 26 日）
 
 1. **公共层**：`config.js`（接口地址、学号姓名、分页大小）、`utils.js`（格式化、toast、卡片模板、分页、数字滚动、滚动渐显）、`api.js`（fetch 封装 + 登录态 + 4010 统一处理）、`layout.js`（头部、分类 mega 下拉、右侧悬浮条、页脚，一处生成全站复用）。
-2. **素材**：没有现成图片，全部用脚本生成 SVG——`server/tools/gen-assets.js` 出 24 张封面、18 个头像、4 张 banner、logo、favicon；`gen-user-avatars.js` 再出 6 个抽象头像给个人中心挑。图标用手写 sprite（40 个 symbol），通过 `<use href="#jiang-i-xxx">` 引用。
+2. **素材**：第一版没有现成图片，用 `server/tools/gen-assets.js` 生成了 SVG 封面 / 头像 / banner、logo、favicon，`gen-user-avatars.js` 再出 6 个抽象头像给个人中心挑；图标是手写 sprite（40 个 symbol），通过 `<use href="#jiang-i-xxx">` 引用。后来（v0.6）改成 `server/tools/fetch_huya.py` 抓虎牙公开列表接口的真实封面与头像（25 张封面 JPG、25 张头像 JPG、4 张轮播图），SVG 封面与轮播图随之删除，只保留作为可选头像的 SVG。
 3. **页面**：7 个前台页 + 4 个后台页，每页 `<head>` 里写完整「学号 + 姓名」，每个文件顶部有中文注释说明作用。
 4. **JS 效果凑够 8 个**：轮播、分类 mega 下拉、列表筛选/搜索/排序/分页、Canvas 验证码、数字滚动、骨架屏、滚动渐显、回到顶部。
 5. **动画凑够 5 处**：飘屏弹幕横向移动、卡片 hover 上浮、折线描边生长、柱状 scaleY 升起、toast 滑入。

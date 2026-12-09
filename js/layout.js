@@ -128,7 +128,7 @@ window.JiangLayout = (function () {
             <span>作者：<strong>${config.author}</strong></span>
             <span>学号：<strong>${config.studentNo}</strong></span>
             <span>班级：<strong>${config.classNo}</strong></span>
-            <span>本站为课程练习作品，数据均为本地模拟，与真实虎牙直播无关</span>
+            <span>本站为课程练习作品，直播间标题、主播、人气与封面抓取自虎牙公开列表接口（快照时间见 README），仅作教学演示</span>
           </div>
         </div>
       </footer>`;

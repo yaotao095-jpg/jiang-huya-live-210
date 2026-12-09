@@ -12,7 +12,7 @@
 需要 Node.js 22.5 以上（项目用了内置的 `node:sqlite`，不用装任何 npm 依赖）。
 
 ```bash
-# 1. 生成示例数据（会重建 server/data/huya.db）
+# 1. 写入数据（会重建 server/data/huya.db；优先读 server/data/snapshot.json 里的虎牙真实快照）
 npm run seed
 
 # 2. 启动（同时起接口 3000 和静态服务 8090）
@@ -53,7 +53,7 @@ npm start
 | 脚本 | 原生 ES6+ | 经典 `<script>`，不用 module、不用构建工具 |
 | 接口 | Node 原生 `http` | 自己写的路由 + 统一响应体 |
 | 数据库 | `node:sqlite`（SQLite） | 8 张表，真实读写，不是假数据 |
-| 图标 | 手写 SVG sprite | 40 个 symbol，另有 logo / 空状态插图 / 24 张封面 / 18 张头像 |
+| 图标 | 手写 SVG sprite | 40 个 symbol，另有 logo / 空状态插图 / 可选头像；封面与主播头像为虎牙真实快照（JPG） |
 | 字体 | 系统字体栈 | 不引用任何外部字体 |
 
 第三方运行时依赖：**0 个**。`package.json` 里没有 dependencies。
@@ -85,18 +85,18 @@ huya-live-210/
 ├── css/                       6 个样式文件：base / home / list / detail / user / admin
 ├── js/                        15 个脚本：config / utils / api / layout / 各页面脚本
 ├── img/
-│   ├── cover/                 24 张直播间封面（SVG）
-│   ├── avatar/                主播、用户、可选头像（SVG）
-│   ├── banner/                4 张轮播图（SVG）
+│   ├── cover/                 25 张直播间封面（JPG，抓自虎牙公开列表接口）
+│   ├── avatar/                25 张主播头像（JPG）+ 可选头像 / 占位头像（SVG）
+│   ├── banner/                4 张轮播图（JPG，取自对应直播间画面）
 │   ├── icon/                  sprite.svg（40 个图标）+ empty.svg
 │   ├── logo.svg  favicon.svg
 ├── server/
 │   ├── index.js               入口：API 3000 + 静态 8090
 │   ├── db.js                  建库建表
-│   ├── seed.js                示例数据
+│   ├── seed.js                数据装载（优先读 snapshot.json 真实快照）
 │   ├── lib/                   router / auth / reply
 │   ├── routes/                auth / categories / rooms / rank / admin / ai
-│   ├── tools/                 素材生成脚本
+│   ├── tools/                 抓取 / 生成 / 导出脚本（fetch_huya.py、build-report-three.py 等）
 │   └── data/huya.db           数据库文件（git 忽略）
 └── docs/                      设计文档、开发记录、提示词记录、截图
 ```
@@ -139,7 +139,11 @@ huya-live-210/
 
 8 张表：`users`、`categories`（自关联两级）、`anchors`、`rooms`、`schedules`、`danmaku`、`follows`、`stats_daily`。
 
-种子数据：17 个分类、12 位主播、18 个直播间、54 条节目单、141 条弹幕、5 条关注、14 天统计。
+种子数据：17 个分类、25 位主播、25 个直播间、75 条节目单、200 条弹幕、5 条关注、14 天统计，合计 364 行。
+
+数据与素材来源：房间标题、主播名、分类、人气、封面、头像都由 `server/tools/fetch_huya.py` 从虎牙公开直播列表接口抓一份快照（2026-12-09），
+存到 `server/data/snapshot.json` 与 `img/`，`npm run seed` 再按快照建库，所以页面上的列表、详情、榜单、后台表格都是同一批真实数据。
+弹幕文本为本地预置（昵称与房间来自快照），统计表 `stats_daily` 由脚本按各房间人气生成 14 天趋势。
 
 表结构说明见 [`docs/数据库设计.md`](docs/数据库设计.md)。
 
@@ -152,7 +156,7 @@ huya-live-210/
 | 规范与命名 | 类名 `jiang_` 前缀（姓的拼音），文件全小写短横线或下划线，无中文文件名 |
 | 页面相似度 | 头部、页脚、右侧悬浮条、卡片结构全站统一，由 `js/layout.js` 一处生成 |
 | 风格美观 | 统一设计变量（主色 #ff6a00）、圆角与阴影规范、hover 与过渡一致 |
-| 静态资源与图标 | 全部本地 SVG：40 个 sprite 图标 + logo + favicon + 空状态图 + 封面/头像/banner |
+| 静态资源与图标 | 全部资源本地化：40 个 sprite 图标 + logo + favicon + 空状态图（SVG）；封面 / 主播头像 / 轮播图用抓取到的 JPG，无一个 CDN 外链 |
 | 列表与详情 | `category.html` 列表（筛选/搜索/排序/分页）→ `detail.html?id=` 详情，详情内容多于列表 |
 | JS 效果 | 轮播、mega 下拉、骨架屏、搜索排序分页、Canvas 验证码、数字滚动、滚动渐显、回到顶部 |
 | 动画 | 飘屏弹幕移动、卡片 hover 上浮、图表描边生长 / 柱状升起、toast 滑入、骨架屏微光 |
@@ -168,7 +172,8 @@ huya-live-210/
 ## 八、已知限制
 
 - 播放器是占位图 + 伪进度条，没有真实视频流（没有直播源，也不允许外链）。
-- 弹幕与聊天室的数据是本地模拟的，轮询间隔 10 秒。
+- 直播内容为快照：房间与主播信息是 2026-12-09 的快照，不是实时刷新；播放器没有视频流。
+- 弹幕文本为本地预置（昵称、房间来自快照），聊天区每 10 秒轮询一次数据库。
 - 截图目录 `docs/screenshots/` 里的图片用于文档和报告，不参与页面渲染。
 
 ## 九、版本记录
@@ -178,3 +183,4 @@ huya-live-210/
 - v0.3 前台页面与交互
 - v0.4 后台管理与图表
 - v0.5 文档、截图与发布
+- v0.6 数据与素材换成虎牙公开接口的真实快照（25 直播间 / 25 主播 / 364 行）

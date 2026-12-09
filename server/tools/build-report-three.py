@@ -373,7 +373,7 @@ heading(doc, "2.2　其他佐证截图", 2)
 heading(doc, "2.2.1　项目目录结构", 3)
 label(doc, "项目目录结构截图")
 put_image(doc, "shot-tree.png", width_cm=14.6)
-caption(doc, "图 2-2-1　git ls-files 实际清单：无中文目录、无中文文件名，首页为 index.html")
+caption(doc, "图 2-2-1　tree /F 实况（长目录折叠）：无中文目录、无中文文件名，首页为 index.html")
 
 heading(doc, "2.2.2　提示词记录文件", 3)
 label(doc, "提示词记录文件截图")
@@ -383,7 +383,7 @@ caption(doc, "图 2-2-2　docs/24001010210-蒋瑞龙-prompt.md（14 条开发提
 heading(doc, "2.2.3　数据库记录 / 数据文件", 3)
 label(doc, "数据库表与测试数据截图")
 put_image(doc, "shot-db.png", width_cm=14.6)
-caption(doc, "图 2-2-3　SQLite 实况：8 张表、264 行测试数据（node server/tools/show-db.js 输出）")
+caption(doc, "图 2-2-3　SQLite 实况：8 张表、364 行数据（node server/tools/show-db.js 输出）")
 note(doc, "可重建：执行 sqlite3 huya.db < docs/24001010210-蒋瑞龙.sql 即可得到同样的库，"
           "字段说明见 docs/24001010210-蒋瑞龙-database.md。")
 
@@ -471,7 +471,7 @@ add_table(
 
 heading(doc, "（三）项目总结", 2)
 body(doc, "完成情况：按课程要求做到 8 个前台页面 + 4 个后台页面，前后端彻底分离（前端 8090 静态、后端 3000 接口），"
-          "数据库为真实 SQLite 八表 264 行数据，接口 29 个且统一 {code,message,data} 响应；"
+          "数据库为真实 SQLite 八表 364 行数据（房间、主播、弹幕等由虎牙公开接口的快照建库），接口 29 个且统一 {code,message,data} 响应；"
           "四类数据全部由接口驱动（首页板块、列表筛选、详情与推荐、后台仪表盘），没有一处写死图表；"
           "JS 效果 8 个、动画 5 处、自定义 SVG 图标 40 个，全部资源本地化，无一个 CDN 链接。")
 body(doc, "踩过的坑主要有三个。第一是端口：本机 8080 被课程用的 Tomcat 占着，"

@@ -10,6 +10,7 @@
 'use strict';
 
 const fs = require('node:fs');
+const path = require('node:path');
 const { getDb, DB_PATH } = require('./db');
 const { createSalt, hashPassword } = require('./lib/auth');
 
@@ -48,8 +49,8 @@ const LEVEL2 = [
   { name: '棋牌休闲', slug: 'chess', parent: 'mobile', sort: 3, description: '斗地主、象棋、麻将休闲局' },
 ];
 
-/** 主播（avatar 使用本地生成的 SVG 头像） */
-const ANCHORS = [
+/** 主播（示例数据；存在 data/snapshot.json 时会被真实快照覆盖） */
+const ANCHORS_DEMO = [
   { name: '悲喜', avatar: 'a01.svg', level: 28, fans: 1860000, intro: 'CS2 前职业选手，Major 赛事解说，擅长狙击位与残局处理。' },
   { name: '沫子', avatar: 'a02.svg', level: 26, fans: 1280000, intro: '吃鸡老玩家，枪法稳、节奏快，直播间氛围轻松。' },
   { name: '韦神', avatar: 'a03.svg', level: 30, fans: 2400000, intro: 'PUBG 世界冠军，战术指挥型选手，四排配合教学。' },
@@ -64,8 +65,8 @@ const ANCHORS = [
   { name: '寒冰', avatar: 'a12.svg', level: 23, fans: 620000, intro: '无畏契约特工专精，段位冲击与枪法训练。' },
 ];
 
-/** 直播间：title / 分类 / 主播 / 观看数 / 标签 / 简介 */
-const ROOMS = [
+/** 直播间示例数据（存在 data/snapshot.json 时会被真实快照覆盖） */
+const ROOMS_DEMO = [
   {
     roomNo: '660153', title: '【直播】Major 新加坡站 2 点 FAZE 开打', category: 'cs2', anchor: 1,
     viewers: 128600, likes: 3200, tags: 'CS2,赛事,解说', cover: 1,
@@ -158,6 +159,48 @@ const ROOMS = [
   },
 ];
 
+/* ---------- 真实快照（server/tools/fetch_huya.py 生成），有就用它建库 ---------- */
+const SNAPSHOT_PATH = path.join(__dirname, 'data', 'snapshot.json');
+let SNAPSHOT = null;
+try {
+  if (fs.existsSync(SNAPSHOT_PATH)) {
+    const parsed = JSON.parse(fs.readFileSync(SNAPSHOT_PATH, 'utf8'));
+    if (Array.isArray(parsed.rooms) && parsed.rooms.length > 0) SNAPSHOT = parsed;
+  }
+} catch (error) {
+  console.warn('[seed] snapshot.json 读取失败，改用内置示例数据：', error.message);
+}
+if (SNAPSHOT) {
+  console.log(`[seed] 使用真实快照：${SNAPSHOT.rooms.length} 个直播间 / ${SNAPSHOT.anchors.length} 个主播（抓取于 ${SNAPSHOT.fetchedAt}）`);
+}
+const ANCHORS = SNAPSHOT ? SNAPSHOT.anchors : ANCHORS_DEMO;
+const ROOMS = SNAPSHOT ? SNAPSHOT.rooms : ROOMS_DEMO;
+
+/**
+ * 快照里只有标题、分类、人气这些字段，没有简介；
+ * 直接拿标题当简介会出现「简介 = 房间标题」的重复，这里按分类与房间信息补一段可读说明。
+ */
+if (SNAPSHOT) {
+  const slugName = new Map([...LEVEL1, ...LEVEL2].map((item) => [item.slug, item.name]));
+  const snapshotDay = String(SNAPSHOT.fetchedAt || '').slice(0, 10) || '2026-12-09';
+  const viewerText = (value) => (value >= 10000 ? `${(value / 10000).toFixed(1)} 万` : String(value));
+
+  ANCHORS.forEach((item, index) => {
+    const room = ROOMS.find((candidate) => candidate.anchor === index + 1) || ROOMS[index];
+    const category = room ? slugName.get(room.category) || room.category : '综合';
+    item.intro = room
+      ? `虎牙「${category}」分区主播，当前在播《${room.title}》，直播间人气 ${viewerText(room.viewers)}。资料取自公开列表接口快照（${snapshotDay}）。`
+      : `虎牙「${category}」分区主播，资料取自公开列表接口快照（${snapshotDay}）。`;
+  });
+
+  ROOMS.forEach((item) => {
+    const anchor = ANCHORS[item.anchor - 1];
+    const category = slugName.get(item.category) || item.category;
+    item.description = `《${item.title}》正在直播，主播 ${anchor ? anchor.name : '—'}，分类 ${category}，当前人气 ${viewerText(item.viewers)}。`
+      + `本页为课程练习作品，房间与主播信息取自虎牙公开直播列表接口的快照（${snapshotDay}），仅作教学演示。`;
+  });
+}
+
 /** 节目单模板：按直播间生成 */
 const SCHEDULE_TEMPLATES = [
   { title: '赛前数据分析', offset: -120, status: 'finished' },
@@ -176,18 +219,18 @@ const DANMAKU_POOL = [
 /** 弹幕昵称池 */
 const NICK_POOL = ['夜风', '小橘', '阿七', '不吃香菜', '半糖', '老张', '橘子汽水', '半夏', '一只猫', '路过的风', '白糖', '十点半'];
 
-/** 每日统计：近 14 天 */
-function buildStats() {
+/** 每日统计：近 14 天（有真实快照时，基准值按快照总人气放大） */
+function buildStats(baseViewers = 98000) {
   const rows = [];
   for (let i = 13; i >= 0; i -= 1) {
     const date = new Date(Date.now() - i * 24 * 60 * 60 * 1000);
     const pad = (value) => String(value).padStart(2, '0');
     const statDate = `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
-    const wave = Math.sin(i / 2.2) * 18000;
+    const wave = Math.sin(i / 2.2) * baseViewers * 0.18;
     rows.push({
       statDate,
-      viewers: Math.round(98000 + (13 - i) * 2600 + wave),
-      revenue: Math.round(42000 + (13 - i) * 1500 + wave * 0.6),
+      viewers: Math.round(baseViewers + (13 - i) * baseViewers * 0.026 + wave),
+      revenue: Math.round(baseViewers * 0.43 + (13 - i) * baseViewers * 0.015 + wave * 0.6),
       newUsers: Math.round(320 + (13 - i) * 18 + (i % 3) * 26),
     });
   }
@@ -273,7 +316,9 @@ function main() {
   // ---------- 直播间 + 节目单 + 弹幕 ----------
   ROOMS.forEach((item, index) => {
     const categoryId = idBySlug.get(item.category);
-    const cover = `img/cover/cover-${String(item.cover).padStart(2, '0')}.svg`;
+    const cover = typeof item.cover === 'string'
+      ? item.cover
+      : `img/cover/cover-${String(item.cover).padStart(2, '0')}.svg`;
     const startedAt = localTime(-(30 + index * 7));
     const result = insertRoom.run(
       item.roomNo,
@@ -311,7 +356,10 @@ function main() {
   });
 
   // ---------- 每日统计（仪表盘图表数据源） ----------
-  buildStats().forEach((row) => {
+  const statsBase = SNAPSHOT
+    ? Math.round(SNAPSHOT.rooms.reduce((sum, room) => sum + room.viewers, 0) * 0.55)
+    : 98000;
+  buildStats(statsBase).forEach((row) => {
     insertStats.run(row.statDate, row.viewers, row.revenue, row.newUsers);
   });
 
