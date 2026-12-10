@@ -65,6 +65,10 @@ function buildPrompt(candidates, { mood, keyword }) {
 }
 
 /** 真实调用 DeepSeek（OpenAI 兼容接口），返回解析后的 JSON 文本 */
+// 【答辩·T07】调外部模型必须设超时 + 留降级
+// AbortSignal.timeout(20000)：模型不回就中断，绝不能让首页卡在等接口上（外部服务不可控）。
+// 失败后走本地规则打分，页面照常出三张卡片并标出来源和耗时——宁可推荐差一点，也不能白屏。
+// 响应里带耗时毫秒数，演示时能直接说明「这次是模型回的，用了 x 秒」。
 async function callDeepSeek(prompt, timeoutMs = 20000) {
   const response = await fetch(DEEPSEEK_URL, {
     method: 'POST',

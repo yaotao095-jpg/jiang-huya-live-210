@@ -13,6 +13,10 @@ window.JiangUtil = (function () {
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 
   /** HTML 转义，所有接口内容进 DOM 前都走这里，防止 XSS */
+// 【答辩·B13】XSS 防线：所有来自接口的文本都过这里
+// 渲染用 innerHTML 拼模板（少写一堆 createElement），代价是接口数据里若有 <script> 会被当代码执行；
+// 所以标题、主播名、标签统一走 escapeHtml，转义 & < > " ' 五个字符。
+// 注意只转义「拼进 HTML 的文本」；纯文本用 textContent 赋值本来就不解析标签，不需要转。
   function escapeHtml(value) {
     return String(value === null || value === undefined ? '' : value)
       .replace(/&/g, '&amp;')
@@ -71,6 +75,10 @@ window.JiangUtil = (function () {
   }
 
   /** 防抖 */
+// 【答辩·补充·B11】防抖与节流：都是「少执行几次」，目的不同
+// 防抖 debounce：事件停下来之后才执行一次（输入框一路打字只查最后一次）；
+// 节流 throttle：固定间隔最多执行一次（滚动、resize 这类高频事件，避免每帧都算一遍布局）。
+// 实现只差一句：防抖每次 clearTimeout，节流判断距离上次执行够不够间隔。对应 210_23 的定时器。
   function debounce(fn, delay = 300) {
     let timer = null;
     return function debounced(...args) {
@@ -118,6 +126,10 @@ window.JiangUtil = (function () {
   const store = {
     get(key, fallback = null) {
       try {
+// 【答辩·B14】存储选型：token 放 localStorage
+// 作业是前后端分离（前端 8090、接口 3000），跨端口拿不到同域 Cookie，所以 token 存 localStorage，请求时手动塞 Authorization 头。
+// 代价：JS 读得到，一旦有 XSS 就能被偷；生产更推荐 httpOnly Cookie（JS 读不到），但要再处理 CSRF。
+// 顺带复习：localStorage 约 5MB、不随请求发送、永不过期；sessionStorage 关标签页就没；Cookie 4KB 且会自动带到请求头。
         const raw = window.localStorage.getItem(key);
         return raw ? JSON.parse(raw) : fallback;
       } catch {

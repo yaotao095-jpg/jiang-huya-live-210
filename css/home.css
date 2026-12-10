@@ -7,6 +7,11 @@
  */
 
 /* ==================== 1. 主区：大轮播 + 广告位 ==================== */
+/* 【答辩·B05】布局选型：Grid 和 Flex 各管一段
+   主区是「内容 + 264px 固定侧栏」，grid-template-columns: minmax(0,1fr) 264px 一行搞定；
+   注意写 minmax(0,1fr) 而不是 1fr：1fr 的最小宽度是 auto，长标题会把栅格撑破，minmax(0,1fr) 才允许压缩换行。
+   卡片内部是竖着排（图 → 标题 → 主播 → 标签），用 Flex 更顺手，gap 代替 margin 堆叠。
+   没用 float：浮动要额外清浮动、也做不到等高，210_07 那节的 float 是被 Flex 取代的老方案。 */
 .jiang_hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 264px;
@@ -53,6 +58,10 @@
   overflow: hidden;
 }
 
+/* 【答辩·B03】定位与层叠上下文
+   轮播整块是 relative，标题遮罩、圆点、左右箭头都是 absolute 相对它摆；
+   z-index 只在同一个层叠上下文里比大小——父元素一旦加了 position+z-index / transform / 透明度<1，会自己开一个新上下文，
+   里面的 z-index 再大也翻不出去。所以这里只分三层：图(0) → 遮罩(1) → 圆点和箭头(2)，避免互相压。 */
 .jiang_banner-item img {
   width: 100%;
   height: 100%;

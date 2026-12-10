@@ -10,6 +10,10 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
+// 【答辩·T03】数据层：Node 22 内置的 node:sqlite，零依赖
+// 不装 sqlite3 这类原生依赖，拷到别的机器 npm start 就能跑（原生模块换 Node 版本常常编译失败）。
+// 表全部 IF NOT EXISTS 建，重复启动不报错；查询一律 prepare + 占位符，不拼字符串。
+// 数据文件 server/data/huya.db 在 .gitignore 里，可用 npm run seed 从快照重建。
 const { DatabaseSync } = require('node:sqlite');
 
 /** 数据库文件位置：server/data/huya.db（已在 .gitignore 中忽略，可用 npm run seed 重建） */

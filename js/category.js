@@ -33,6 +33,10 @@
 
   function updateUrl(patch = {}) {
     const next = { ...state, ...patch };
+// 【答辩·T08】筛选 / 排序 / 分页写回地址栏
+// 参数进 URL 有两个好处：刷新和前进后退都保持状态，链接也能直接发给别人（可分享）。
+// 页面状态只留一份数据源：先解析 URL 得到 state，再按 state 渲染，不在各处零散改 DOM。
+// 用 replaceState 而不是 pushState：翻页、切排序不往历史里塞垃圾记录，只有真正换页面才 push。
     const search = new URLSearchParams();
     if (next.category && next.category !== 'all') search.set('category', next.category);
     if (next.keyword) search.set('keyword', next.keyword);

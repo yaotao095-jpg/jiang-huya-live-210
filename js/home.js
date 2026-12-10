@@ -8,6 +8,13 @@
 
 'use strict';
 
+// 【答辩·B08】IIFE + 闭包：这个文件的状态不外泄
+// 首页逻辑整个包在 (function(){ ... })() 里，bannerState、定时器 id 都关在函数作用域内，不往 window 上堆变量，避免和别的页面撞名字；
+// 只把必须给别的文件用的东西挂到 window.JiangUtil / window.JiangApi 上，算显式的对外接口。
+// 这就是 210_27 的函数作用域与闭包：函数执行完，内部变量仍被内部函数引用着，不会被回收。
+// 【答辩·B09】声明一律 const，需要重新赋值才用 let
+// 整份代码没有 var：var 是函数作用域、会提升成 undefined，容易踩「先用了再声明」的坑；
+// const 只保证绑定不变（对象内容仍可改），所以先把能 const 的都 const，确实要改的（计数器、定时器 id）才 let。
 (function () {
   const U = window.JiangUtil;
   const Api = window.JiangApi;
@@ -84,6 +91,11 @@
     };
 
     start();
+// 【答辩·B10】事件流：这里没用事件委托，因为卡片本身就是链接
+// 直播间卡片渲染成 <a href="detail.html?id=..">，点击直接跳转，压根不需要 JS 绑事件；
+// 真正要交互的只有轮播箭头和圆点，数量固定、行为各不相同，各自 addEventListener 更直白。
+// 用 mouseenter/mouseleave 而不是 mouseover/mouseout：后两个会冒泡，鼠标划过内部文字就反复触发，暂停逻辑会抖。
+// （210_30 Tabs 那节用的 data-index + 事件委托，适合「一堆同类元素、行为一样」的场景，这里不适用。）
     banner.addEventListener('mouseenter', () => {
       bannerState.paused = true;
     });

@@ -84,6 +84,10 @@ require('./routes/ai').register(router);
 
 /** 统一的 CORS 头（前端静态服务在 8080，接口在 3000，属于跨源） */
 function setCors(res) {
+// 【答辩·T06】跨域：前端 8090 调接口 3000 属于跨域
+// 浏览器同源策略 = 协议 + 域名 + 端口三者完全相同，端口不同就算跨域，响应会被拦。
+// 统一回 CORS 头；OPTIONS 预检直接 204 结束，不让它进业务逻辑。
+// 生产应把 * 换成来源白名单（带 credentials 时还不能用 *），这里为了演示放开。
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PUT,DELETE,OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type,Authorization');
@@ -91,6 +95,10 @@ function setCors(res) {
 }
 
 // ---------------- API 处理（API 服务与静态服务共用，便于同源部署） ----------------
+// 【答辩·T02】手写路由表：没有框架，用「方法 + 正则」的数组逐条匹配
+// /api/rooms/:id 这类路径转成正则（带命名分组），命中就把 params 交给对应 handler；顺序即优先级。
+// 没命中返回 404，路径对但方法不对返回 405。
+// 这套是 Express 内部做的事的最小实现，写一遍就明白框架在帮我们干什么。
 async function handleApi(req, res) {
   setCors(res);
 
@@ -124,6 +132,10 @@ async function handleApi(req, res) {
 }
 
 // ---------------- API 服务（独立 3000 端口） ----------------
+// 【答辩·T01】整体架构：一个进程起两个服务
+// 3000 = 接口服务（/api/*，统一 {code,message,data}，带 CORS），8090 = 静态服务（html/css/js/img）。
+// 这就是「前后端分离」：前端只是一堆静态文件，任何静态服务器都能托管；接口换端口、换实现，前端不用改。
+// 常见追问「为什么不用一个端口」：分开后前端能单独部署，接口能单独扩缩容和压测。
 const apiServer = http.createServer(handleApi);
 
 // ---------------- 静态（前端）服务 ----------------
@@ -142,6 +154,10 @@ const webServer = http.createServer((req, res) => {
   // 目录型地址（如 /admin/）补 index.html
   if (pathname.endsWith('/')) pathname += 'index.html';
 
+// 【答辩·T06】静态服务必须自己处理的三个坑
+// 1) 路径穿越：normalize 之后必须仍在站点根目录里，否则 ../../ 能读到整块磁盘（真实漏洞，不是理论问题）；
+// 2) MIME：.js 要给 text/javascript，给错浏览器会以 MIME 不符拒载模块脚本；.css/.svg/.woff 同理；
+// 3) 缓存：HTML 给 no-cache（改完立刻生效），静态资源 max-age=3600，靠 HTML 里的 ?v= 版本号破缓存。
   const filePath = path.normalize(path.join(ROOT, pathname));
   if (!filePath.startsWith(ROOT)) {
     res.writeHead(403, { 'Content-Type': 'text/html; charset=utf-8' });

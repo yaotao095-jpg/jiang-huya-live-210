@@ -16,6 +16,10 @@
   const CAPTCHA_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXY3456789';
 
   /** 图形验证码：随机 4 位字符 + 干扰线 + 干扰点，答案存在内存里 */
+// 【答辩·B16】表单校验与图形验证码
+// 前端校验只负责「别让用户白等」：空值、长度、两次密码一致，边输边提示；
+// 真正的规则后端必须再校验一遍——前端代码用户能改，服务端才是可信的。
+// 验证码用 Canvas 画：随机 4 位 + 干扰线 + 旋转，答案不写进 DOM，只存在内存里比对，刷新即失效。
   function createCaptcha(canvas, state) {
     if (!canvas) return;
     const ctx = canvas.getContext('2d');

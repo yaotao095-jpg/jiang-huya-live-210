@@ -99,6 +99,11 @@
   }
 
   // ==================== 3. 折线图（手写 SVG） ====================
+// 【答辩·T08】图表是自己画的 SVG，没引图表库
+// 折线：把数据点按比例算成坐标，用 Catmull-Rom 转贝塞尔算出控制点，拼成一条 <path> 的 d；
+// 面积：同一条折线再补两条到 X 轴的线围成闭合路径，填线性渐变；
+// 环形：一个圆用 stroke-dasharray（每段弧长）+ stroke-dashoffset 错位，得到分段占比；
+// 柱状：按数值算 rect 的高度；刻度、网格线、hover 提示也全是算坐标画出来的。
   function lineChart(host, data, options) {
     if (!host || !data.length) return;
     const opt = Object.assign({ height: 240, padLeft: 46, padRight: 16, padTop: 18, padBottom: 28 }, options);
