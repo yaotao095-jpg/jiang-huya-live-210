@@ -32,10 +32,9 @@ function sendJson(res, httpStatus, payload) {
  * @param {*} data 业务数据
  * @param {string} [message]
  */
-// 【答辩·T04】统一响应体：{code, message, data}
-// code=0 成功，非 0 是业务错误码（4010 未登录、4001 参数不合法、4004 不存在）。
-// 两层分工：HTTP 状态码表达传输层结论（200/401/404/405），code 表达业务结论；
-// 前端先看通不通、再看 code 决定怎么提示，不用解析中文报错文本。
+// 【答辩·T04】所有接口返回同一个格式
+// 一句话：统一回 {code, message, data}，code 为 0 表示成功，非 0 是业务错误码。
+// 再说：HTTP 状态码管「通不通」，code 管「业务成不成」，两层分开，前端一套代码就能处理所有接口。
 function ok(res, data = null, message = 'ok') {
   sendJson(res, 200, { code: 0, message, data });
 }
@@ -108,9 +107,9 @@ function currentUser(req) {
  * 取当前登录用户，未登录直接返回 401
  * @returns {object|null} 已登录返回载荷，否则 null（响应已发出）
  */
-// 【答辩·T05】鉴权统一入口：后台所有接口先过这里
-// 从 Authorization: Bearer xxx 取 token → 验签 → 查用户；任何一步不过就 401 + code 4010。
-// 前端 request() 收到 401/4010 就清 token 跳登录，不用每个页面各写一遍判断；加接口时只要挂这一层，不会漏鉴权。
+// 【答辩·T05】后台接口统一先查票据
+// 一句话：后台每个接口第一行调 requireLogin，没带或带了过期的票据就直接回 401 加业务码 4010。
+// 再说：前端看到 401 统一跳登录页，不用每个页面各写一套判断。
 function requireLogin(req, res) {
   const user = currentUser(req);
   if (!user) {

@@ -12,9 +12,9 @@ const { getDb } = require('../db');
 const { ok, fail, readJson, missingFields, requireLogin, currentUser } = require('../lib/reply');
 
 /** 列表项统一字段（列表页与详情页共用，保证两处数据同源） */
-// 【答辩·T03】列表字段只写一次，列表页和详情页共用
-// 少写一处就少一处对不上的机会：两个页面拿到的结构完全一致，前端渲染函数也能复用。
-// 拼进 SQL 的只有这段常量；用户传的 category/sort/page 全部走占位符（?）+ 白名单，既不拼字符串（防注入），也不让用户决定排序字段名。
+// 【答辩·T03】列表和详情查的字段只写一次
+// 一句话：字段清单抽成一个常量，列表页和详情页共用，加字段只改一处，两边不会对不上。
+// 再说：条件值全部用占位符传、不拼字符串，防止被注入。
 const LIST_COLUMNS = `
   r.id, r.room_no AS roomNo, r.title, r.cover, r.viewers, r.likes, r.status,
   r.tags, r.started_at AS startedAt,

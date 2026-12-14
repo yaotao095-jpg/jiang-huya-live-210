@@ -21,11 +21,10 @@
 
   <div id="jiang-header-mount"></div>
 
-<!-- 【答辩·B01】语义化：用标签表达结构，长相交给 class
-     骨架是 header + main + aside + footer：main 里才是观众要看的主内容，
-     aside 放右侧广告位和悬浮导航，footer 是站点信息，nav 包主导航。
-     全换成 div 浏览器一样能画出来，差别在读屏软件、搜索引擎、以及「看源代码的人」能不能一眼分清主次。
-     这正是 210_01「HTML 标签」那节讲的语义化：标签先表达结构，具体长相交给 class。 -->
+  <!-- 【答辩·B01】页面骨架：用标签本身说清楚「这块是什么」
+  一句话：header 放顶部导航，main 放主要内容，aside 放右边广告位，footer 放页脚。
+  再说：全换成 div 也能长得一模一样，但读屏软件和搜索引擎就分不清哪块是主体，
+  所以结构交给标签，长相交给 class；以后改版式只动 CSS，不动结构。 -->
   <main class="jiang_main">
     <!-- 一、顶部：大轮播 + 右侧广告位 -->
     <section class="jiang_hero jiang_container">

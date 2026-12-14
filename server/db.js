@@ -10,10 +10,9 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
-// 【答辩·T03】数据层：Node 22 内置的 node:sqlite，零依赖
-// 不装 sqlite3 这类原生依赖，拷到别的机器 npm start 就能跑（原生模块换 Node 版本常常编译失败）。
-// 表全部 IF NOT EXISTS 建，重复启动不报错；查询一律 prepare + 占位符，不拼字符串。
-// 数据文件 server/data/huya.db 在 .gitignore 里，可用 npm run seed 从快照重建。
+// 【答辩·T03】数据存在一个 SQLite 文件里，不用另外装数据库
+// 一句话：用 Node 22 自带的 node:sqlite，一个 huya.db 文件就是整个库，跑起来不依赖 MySQL。
+// 再说：建表、建索引、写种子数据都在启动时执行，删掉文件重跑一遍就恢复。
 const { DatabaseSync } = require('node:sqlite');
 
 /** 数据库文件位置：server/data/huya.db（已在 .gitignore 中忽略，可用 npm run seed 重建） */

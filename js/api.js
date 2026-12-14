@@ -76,11 +76,10 @@ window.JiangApi = (function () {
    * @param {string} path 形如 /api/rooms
    * @param {object} options { method, body, auth }
    */
-// 【答辩·B15】异步与事件循环 + 统一请求出口
-// 全站只用 async/await + fetch：await 之后的代码进微任务队列，等响应回来才继续，所以解析 JSON、判断业务码是顺序的，不会回调套回调。
-// 注意 fetch 只有网络断了才 reject，4xx/5xx 也算「成功返回」，所以状态码要自己判断。
-// 统一封装的收益：token 只在这里塞、{code,message,data} 只在这里拆、401/4010 只在这里跳登录，页面代码只剩「拿 data 渲染」。
-// 对应第十一 / 十二周 AJAX 那一套：XHR 换成 fetch，思路没变。
+  // 【答辩·B15】所有接口请求都从这一个函数出去
+  // 一句话：页面里只调 Api.request()，它统一带登录票据、统一拆出 {code,message,data}、统一处理过期跳登录。
+  // 再说：用 async/await 写成「看起来像同步」的样子，比一层层回调好读。
+  // 再说：fetch 只有断网才报错，返回 404/500 也算请求成功，所以要自己看状态码。
   async function request(path, options = {}) {
     const { method = 'GET', body = null, auth = true } = options;
 

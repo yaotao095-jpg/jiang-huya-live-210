@@ -141,10 +141,10 @@
     if (!layer) return;
     if (state.danmakuTimer) window.clearInterval(state.danmakuTimer);
 
-// 【答辩·T07】弹幕用轮询，不用 WebSocket
-// 每 10 秒拉一次新弹幕，带上一次的 id 往后取增量；页面上也明写「每 10 秒自动刷新」，不假装实时。
-// 取舍：最多 10 秒延迟，但实现只有 setInterval + 一次 fetch；WebSocket 要处理握手、心跳、断线重连，单人作业性价比不高。
-// 轮询也要收尾：切后台或离开页面时 clearInterval，避免定时器泄漏。
+    // 【答辩·T07】弹幕用「每 10 秒问一次」，没用 WebSocket
+    // 一句话：详情页每 10 秒拉一次最新弹幕，追加到底部，页面上也标了「每 10 秒自动刷新」。
+    // 再说：代价是最多晚 10 秒看到；换来不用管握手、心跳、断线重连，一个人的作业这样更划算。
+    // 再说：离开页面要停掉定时器，不然它会一直跑。
     state.danmakuTimer = window.setInterval(() => {
       if (!state.playing) return;
       if (layer.childElementCount > 14) return;
