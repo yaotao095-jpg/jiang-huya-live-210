@@ -85,6 +85,7 @@ require('./routes/ai').register(router);
 /** 统一的 CORS 头（前端静态服务在 8080，接口在 3000，属于跨源） */
 function setCors(res) {
   // 【答辩·T06】前端 8090 调 3000 的接口，浏览器默认不让
+  // 这段做了什么：给每个接口响应加上允许跨域的响应头；浏览器发来的 OPTIONS 预检请求直接回 204，不带内容。
   // 一句话：端口不同就算「不同源」，浏览器会拦——我在接口里统一加了允许跨域的响应头，预检请求直接回 204。
   // 再说：生产环境一般放在同一个域名下用反向代理，作业里用这个最省事。
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -95,6 +96,7 @@ function setCors(res) {
 
 // ---------------- API 处理（API 服务与静态服务共用，便于同源部署） ----------------
 // 【答辩·T02】接口路由是手写的一张表
+// 这段做了什么：handleApi 把请求地址拿去和路由表逐条比对（GET /api/rooms、POST /api/auth/login 这些），匹配到就调对应模块的函数，匹配不到回 404。
 // 一句话：没有用框架，就是一张「请求方法 + 地址正则」的数组，按顺序匹配，匹配到就调对应函数。
 // 再说：好处是不装依赖、每接口在哪看得清；坏处是接口多了这张表要自己维护。
 async function handleApi(req, res) {
@@ -131,6 +133,7 @@ async function handleApi(req, res) {
 
 // ---------------- API 服务（独立 3000 端口） ----------------
 // 【答辩·T01】一个进程同时起两个服务
+// 这段做了什么：启动时建两个 http 服务：3000 只跑接口，8090 跑页面——8090 里 /api/ 开头的转给接口，其余当静态文件发出去。
 // 一句话：3000 端口跑接口，8090 端口跑页面，一个 npm start 全起来。
 // 再说：页面和接口分开部署也没问题，换端口只改一处配置。
 const apiServer = http.createServer(handleApi);
@@ -152,6 +155,7 @@ const webServer = http.createServer((req, res) => {
   if (pathname.endsWith('/')) pathname += 'index.html';
 
   // 【答辩·T06】自己写静态服务要处理三个坑
+  // 这段做了什么：静态服务里判断文件在不在、是不是目录、按后缀给 Content-Type、按类型给缓存头，并把 ../ 拼出来的路径拦在站点根目录内，越界回 403。
   // 一句话：文件类型要给对、缓存头要分清（页面不缓存、图片缓存）、路径要校验，不能让人用 ../ 跑到目录外面去。
   // 再说：这些在 nginx 上是一行配置，自己写就得自己补。
   const filePath = path.normalize(path.join(ROOT, pathname));

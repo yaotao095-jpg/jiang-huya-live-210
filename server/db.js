@@ -11,6 +11,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 // 【答辩·T03】数据存在一个 SQLite 文件里，不用另外装数据库
+// 这段做了什么：打开 server/data/huya.db，跑一遍建表语句（用户、分类、主播、直播间、节目单、弹幕、关注、每日统计共 8 张表）和索引，导出后面查询要用的 db 对象。
 // 一句话：用 Node 22 自带的 node:sqlite，一个 huya.db 文件就是整个库，跑起来不依赖 MySQL。
 // 再说：建表、建索引、写种子数据都在启动时执行，删掉文件重跑一遍就恢复。
 const { DatabaseSync } = require('node:sqlite');

@@ -33,6 +33,7 @@ function sendJson(res, httpStatus, payload) {
  * @param {string} [message]
  */
 // 【答辩·T04】所有接口返回同一个格式
+// 这段做了什么：ok() 和 fail() 两个函数，把成功与失败都包成 {code, message, data} 再发回前端，失败时顺带设置对应的 HTTP 状态码。
 // 一句话：统一回 {code, message, data}，code 为 0 表示成功，非 0 是业务错误码。
 // 再说：HTTP 状态码管「通不通」，code 管「业务成不成」，两层分开，前端一套代码就能处理所有接口。
 function ok(res, data = null, message = 'ok') {
@@ -108,6 +109,7 @@ function currentUser(req) {
  * @returns {object|null} 已登录返回载荷，否则 null（响应已发出）
  */
 // 【答辩·T05】后台接口统一先查票据
+// 这段做了什么：requireLogin 从请求头取票据、查出当前用户；没有或已过期就回 401 加业务码 4010，前端据此跳登录页。后台每个接口第一行都调它。
 // 一句话：后台每个接口第一行调 requireLogin，没带或带了过期的票据就直接回 401 加业务码 4010。
 // 再说：前端看到 401 统一跳登录页，不用每个页面各写一套判断。
 function requireLogin(req, res) {

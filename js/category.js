@@ -34,6 +34,7 @@
   function updateUrl(patch = {}) {
     const next = { ...state, ...patch };
     // 【答辩·T08】筛选、排序、翻页都记在地址栏里
+    // 这段做了什么：把当前分类、排序、搜索词、页码拼成 category.html?category=lol&sort=hot&page=2 这样的地址栏参数，刷新或发链接都还原成同一个列表。
     // 一句话：点一下就把条件写进 URL，刷新、分享、后退都能回到同一个状态。
     // 再说：页面状态只有一份——先从 URL 读出来，再按它渲染，不在各处各存一份。
     // 再说：用 replaceState 不新增历史记录，免得点几次筛选后「后退」要点好多下。

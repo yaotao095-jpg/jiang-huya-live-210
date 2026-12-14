@@ -77,6 +77,7 @@ window.JiangApi = (function () {
    * @param {object} options { method, body, auth }
    */
   // 【答辩·B15】所有接口请求都从这一个函数出去
+  // 这段做了什么：封装 request()：拼地址、带 Authorization 票据、解析 JSON、统一看 code；页面里所有取数据的地方都调它，没有一处自己写 fetch。
   // 一句话：页面里只调 Api.request()，它统一带登录票据、统一拆出 {code,message,data}、统一处理过期跳登录。
   // 再说：用 async/await 写成「看起来像同步」的样子，比一层层回调好读。
   // 再说：fetch 只有断网才报错，返回 404/500 也算请求成功，所以要自己看状态码。

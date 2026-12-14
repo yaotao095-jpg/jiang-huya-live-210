@@ -66,6 +66,7 @@ function buildPrompt(candidates, { mood, keyword }) {
 
 /** 真实调用 DeepSeek（OpenAI 兼容接口），返回解析后的 JSON 文本 */
 // 【答辩·T07】调外部大模型必须设超时和兜底
+// 这段做了什么：把用户那句话拼成提示词发给 DeepSeek，最多等 20 秒拿回 JSON；超时、报错或没配 key 就改用本地规则挑直播间，并在响应里标明来源。
 // 一句话：最多等 20 秒，超时或报错就自动换成「按分类热度挑几个」的本地规则，页面上写明来源。
 // 再说：不然模型一慢，首页那块一直转圈，整页都像卡住了。
 async function callDeepSeek(prompt, timeoutMs = 20000) {
