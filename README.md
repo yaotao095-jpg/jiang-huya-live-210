@@ -133,7 +133,7 @@ huya-live-210/
 | GET/POST/PUT/DELETE | `/api/admin/anchors[/:id]` | 主播增删改查（管理员） |
 | GET/POST/PUT/DELETE | `/api/admin/users[/:id]` | 用户增删改查（管理员） |
 
-详细参数和返回示例见 [`docs/接口文档.md`](docs/接口文档.md)。
+详细参数和返回示例见 [`docs/24001010210-蒋瑞龙-interface.md`](docs/24001010210-蒋瑞龙-interface.md)。
 
 ## 六、数据库
 
@@ -145,7 +145,7 @@ huya-live-210/
 存到 `server/data/snapshot.json` 与 `img/`，`npm run seed` 再按快照建库，所以页面上的列表、详情、榜单、后台表格都是同一批真实数据。
 弹幕文本为本地预置（昵称与房间来自快照），统计表 `stats_daily` 由脚本按各房间人气生成 14 天趋势。
 
-表结构说明见 [`docs/数据库设计.md`](docs/数据库设计.md)。
+表结构说明见 [`docs/24001010210-蒋瑞龙-database.md`](docs/24001010210-蒋瑞龙-database.md)。
 
 ## 七、评分项自查
 
